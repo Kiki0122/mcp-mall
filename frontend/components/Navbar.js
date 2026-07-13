@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { useRouter } from 'next/router';
 import ThemeToggle from './ThemeToggle';
+import Image from 'next/image';
 
 const LINKS = [
   { href: '/tenants', label: 'Tenants' },
@@ -17,8 +18,14 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-border dark:border-white/10 bg-ivory/90 dark:bg-night-bg/90 backdrop-blur">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        <Link href="/" className="font-display text-xl font-semibold tracking-tight text-ink dark:text-night-ink">
-          MCP <span className="text-teal">Mall</span>
+        <Link href="/" className="flex items-center">
+          <Image
+            src="/logo.png"
+            alt="MCP Mall Logo"
+            width={160}
+            height={50}
+            className="object-contain"
+          />
         </Link>
 
         {/* Desktop links */}

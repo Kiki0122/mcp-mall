@@ -3,10 +3,23 @@
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
 
+// Uploaded images are stored as relative paths like "/uploads/xxx.jpg" and are
+// served by the BACKEND, not the frontend. Without this, <img src="/uploads/..."/>
+// resolves against the Next.js origin (e.g. localhost:3000) and 404s.
+const MEDIA_ORIGIN = API_URL.replace(/\/api\/?$/, '');
+
+export function getMediaUrl(path) {
+  if (!path) return null;
+  if (/^https?:\/\//i.test(path)) return path; // already a full URL
+  return `${MEDIA_ORIGIN}${path}`;
+}
+
 async function request(path, options = {}) {
+  // Pull `headers` out separately so it isn't clobbered by the `...rest` spread below.
+  const { headers: customHeaders, ...rest } = options;
   const res = await fetch(`${API_URL}${path}`, {
-    headers: { 'Content-Type': 'application/json', ...options.headers },
-    ...options,
+    ...rest,
+    headers: { 'Content-Type': 'application/json', ...customHeaders },
   });
 
   const data = await res.json().catch(() => ({}));

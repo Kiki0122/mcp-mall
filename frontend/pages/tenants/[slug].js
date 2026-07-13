@@ -2,7 +2,7 @@ import Head from 'next/head';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { api } from '@/lib/api';
+import { api, getMediaUrl } from '@/lib/api';
 
 export default function TenantDetail({ tenant, notFound }) {
   if (notFound) {
@@ -32,7 +32,7 @@ export default function TenantDetail({ tenant, notFound }) {
         <div className="relative h-56 w-full bg-teal-soft dark:bg-white/5 md:h-72">
           {cover_url ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={cover_url} alt={`${name} cover`} className="h-full w-full object-cover" />
+            <img src={getMediaUrl(cover_url)} alt={`${name} cover`} className="h-full w-full object-cover" />
           ) : null}
         </div>
 
@@ -41,7 +41,7 @@ export default function TenantDetail({ tenant, notFound }) {
             <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-2xl border-4 border-ivory bg-surface shadow-card dark:border-night-bg dark:bg-night-surface">
               {logo_url ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={logo_url} alt={`${name} logo`} className="h-14 w-14 object-contain" />
+                <img src={getMediaUrl(logo_url)} alt={`${name} logo`} className="h-14 w-14 object-contain" />
               ) : (
                 <span className="font-display text-3xl font-semibold text-teal">{name.charAt(0)}</span>
               )}
@@ -55,7 +55,7 @@ export default function TenantDetail({ tenant, notFound }) {
           <div className="mt-8 grid gap-10 md:grid-cols-3">
             <div className="md:col-span-2">
               <h2 className="font-display text-lg font-semibold text-ink dark:text-night-ink">About</h2>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft dark:text-night-ink/70">{description}</p>
+              <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-ink-soft dark:text-night-ink/70">{description}</p>
 
               {promotions?.length > 0 && (
                 <div className="mt-8">

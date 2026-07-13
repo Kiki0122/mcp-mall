@@ -1,3 +1,5 @@
+import { getMediaUrl } from '@/lib/api';
+
 function formatDateRange(start, end) {
   const s = new Date(start);
   const e = new Date(end);
@@ -14,7 +16,7 @@ export default function EventCard({ event }) {
       <div className="relative h-40 bg-teal-soft dark:bg-white/5">
         {banner_url ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={banner_url} alt={title} className="h-full w-full object-cover" />
+          <img src={getMediaUrl(banner_url)} alt={title} className="h-full w-full object-cover" />
         ) : (
           <div className="flex h-full items-center justify-center font-display text-3xl text-teal">MCP</div>
         )}
@@ -27,7 +29,9 @@ export default function EventCard({ event }) {
         {location ? (
           <p className="mt-1 font-mono text-xs text-ink-soft dark:text-night-ink/50">{location}</p>
         ) : null}
-        <p className="mt-3 text-sm leading-relaxed text-ink-soft dark:text-night-ink/70">{description}</p>
+        <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-ink-soft line-clamp-6 dark:text-night-ink/70">
+          {description}
+        </p>
       </div>
     </article>
   );

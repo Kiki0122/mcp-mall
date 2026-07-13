@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import Head from 'next/head';
 import Link from 'next/link';
-import API_URL, { api } from '@/lib/api';
+import API_URL, { api, getMediaUrl } from '@/lib/api';
 
 const EMPTY_FORM = {
   name: '', category_id: '', description: '', floor: '', unit_number: '',
@@ -130,12 +130,18 @@ export default function AdminTenants() {
             <div>
               <label className="mb-1 block text-xs font-medium text-ink-soft">Logo image</label>
               <input type="file" accept="image/*" onChange={(e) => handleImageUpload(e, 'logo_url')} className="text-xs" />
-              {form.logo_url && <p className="mt-1 truncate font-mono text-[11px] text-teal">{form.logo_url}</p>}
+              {form.logo_url && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={getMediaUrl(form.logo_url)} alt="Logo preview" className="mt-2 h-16 w-16 rounded-lg object-contain border border-border dark:border-white/10" />
+              )}
             </div>
             <div>
               <label className="mb-1 block text-xs font-medium text-ink-soft">Cover image</label>
               <input type="file" accept="image/*" onChange={(e) => handleImageUpload(e, 'cover_url')} className="text-xs" />
-              {form.cover_url && <p className="mt-1 truncate font-mono text-[11px] text-teal">{form.cover_url}</p>}
+              {form.cover_url && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={getMediaUrl(form.cover_url)} alt="Cover preview" className="mt-2 h-16 w-28 rounded-lg object-cover border border-border dark:border-white/10" />
+              )}
             </div>
 
             <div className="md:col-span-2 flex items-center gap-3">

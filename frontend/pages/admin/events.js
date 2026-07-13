@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import Head from 'next/head';
-import API_URL, { api } from '@/lib/api';
+import API_URL, { api, getMediaUrl } from '@/lib/api';
 import { AdminNav } from './index';
 
 const EMPTY_FORM = { title: '', description: '', location: '', start_date: '', end_date: '', banner_url: '' };
@@ -104,7 +104,10 @@ export default function AdminEvents() {
             <div className="md:col-span-2">
               <label className="mb-1 block text-xs font-medium text-ink-soft">Banner image</label>
               <input type="file" accept="image/*" onChange={handleImageUpload} className="text-xs" />
-              {form.banner_url && <p className="mt-1 font-mono text-[11px] text-teal">{form.banner_url}</p>}
+              {form.banner_url && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={getMediaUrl(form.banner_url)} alt="Banner preview" className="mt-2 h-24 w-full max-w-xs rounded-lg object-cover border border-border dark:border-white/10" />
+              )}
             </div>
 
             <div className="md:col-span-2 flex items-center gap-3">
