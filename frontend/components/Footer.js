@@ -1,0 +1,48 @@
+import Link from 'next/link';
+
+export default function Footer() {
+  return (
+    <footer className="section-divider mt-24 bg-ivory dark:bg-night-bg">
+      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-4">
+        <div>
+          <p className="font-display text-lg font-semibold text-ink dark:text-night-ink">
+            MCP <span className="text-teal">Mall</span>
+          </p>
+          <p className="mt-3 max-w-xs text-sm leading-relaxed text-ink-soft dark:text-night-ink/60">
+            Three floors of shopping, dining, and entertainment — all under one roof.
+          </p>
+        </div>
+
+        <div>
+          <p className="text-sm font-semibold text-ink dark:text-night-ink">Explore</p>
+          <ul className="mt-3 space-y-2 text-sm text-ink-soft dark:text-night-ink/60">
+            <li><Link href="/tenants" className="hover:text-teal">Tenant Directory</Link></li>
+            <li><Link href="/events" className="hover:text-teal">Events & Promotions</Link></li>
+            <li><Link href="/food" className="hover:text-teal">Food & Dining</Link></li>
+          </ul>
+        </div>
+
+        <div>
+          <p className="text-sm font-semibold text-ink dark:text-night-ink">Visit</p>
+          <ul className="mt-3 space-y-2 text-sm text-ink-soft dark:text-night-ink/60">
+            <li>Jl. Mall Raya No. 88, Denpasar, Bali</li>
+            <li>Open daily, 10:00 – 22:00</li>
+            <li><Link href="/contact" className="hover:text-teal">Get directions</Link></li>
+          </ul>
+        </div>
+
+        <div>
+          <p className="text-sm font-semibold text-ink dark:text-night-ink">Talk to us</p>
+          <ul className="mt-3 space-y-2 text-sm text-ink-soft dark:text-night-ink/60">
+            <li>+62 812-0000-0000</li>
+            <li>hello@mcpmall.com</li>
+            <li><Link href="/admin/login" className="hover:text-teal">Tenant / Admin login</Link></li>
+          </ul>
+        </div>
+      </div>
+      <div className="section-divider px-6 py-5 text-center text-xs text-ink-soft dark:text-night-ink/50">
+        © {new Date().getFullYear()} MCP Mall. All rights reserved.
+      </div>
+    </footer>
+  );
+}

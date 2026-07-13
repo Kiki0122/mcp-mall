@@ -1,0 +1,38 @@
+import Link from 'next/link';
+
+export default function TenantCard({ tenant }) {
+  const { slug, name, category, logo_url, floor, rating, is_featured } = tenant;
+
+  return (
+    <Link
+      href={`/tenants/${slug}`}
+      className="group block overflow-hidden rounded-xl2 border border-border bg-surface shadow-card
+                 transition-all duration-200 ease-smooth hover:-translate-y-1 hover:shadow-cardHover
+                 dark:border-white/10 dark:bg-night-surface"
+    >
+      <div className="relative flex h-32 items-center justify-center bg-teal-soft dark:bg-white/5">
+        {logo_url ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={logo_url} alt={`${name} logo`} className="h-14 w-14 object-contain" />
+        ) : (
+          <span className="font-display text-2xl font-semibold text-teal">{name.charAt(0)}</span>
+        )}
+        {is_featured ? (
+          <span className="absolute right-3 top-3 rounded-full bg-gold px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-ink">
+            Featured
+          </span>
+        ) : null}
+      </div>
+
+      <div className="p-4">
+        <p className="font-display text-base font-semibold text-ink dark:text-night-ink">{name}</p>
+        <div className="mt-1 flex items-center justify-between">
+          <span className="text-xs text-ink-soft dark:text-night-ink/60">{category} · {floor}</span>
+          <span className="flex items-center gap-1 font-mono text-xs text-gold">
+            ★ {Number(rating).toFixed(1)}
+          </span>
+        </div>
+      </div>
+    </Link>
+  );
+}
