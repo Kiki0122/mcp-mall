@@ -25,7 +25,7 @@ export default function Footer() {
         <div>
           <p className="text-sm font-semibold text-ink dark:text-night-ink">Visit</p>
           <ul className="mt-3 space-y-2 text-sm text-ink-soft dark:text-night-ink/60">
-            <li>Jl. Mall Raya No. 88, Denpasar, Bali</li>
+            <li>Malang City Point, Jl. Terusan Dieng No. 32, Mall No.8A, Pisang Candi, Kec. Sukun, Kota Malang, Jawa Timur 65115</li>
             <li>Open daily, 10:00 – 22:00</li>
             <li><Link href="/contact" className="hover:text-teal">Get directions</Link></li>
           </ul>
@@ -34,9 +34,9 @@ export default function Footer() {
         <div>
           <p className="text-sm font-semibold text-ink dark:text-night-ink">Talk to us</p>
           <ul className="mt-3 space-y-2 text-sm text-ink-soft dark:text-night-ink/60">
-            <li>+62 812-0000-0000</li>
-            <li>hello@mcpmall.com</li>
-            <li><Link href="/admin/login" className="hover:text-teal">Tenant / Admin login</Link></li>
+            <li>+62 812-3003-5761 (Cinthya)</li>
+            <li>relation@malangcitypoint.id</li>
+            <li><Link href="/admin/login" className="hover:text-teal"><b>Tenant / Admin login</b></Link></li>
           </ul>
         </div>
       </div>
