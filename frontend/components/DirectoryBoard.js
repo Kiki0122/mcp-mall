@@ -11,7 +11,7 @@ const FLOORS = [
 
 export default function DirectoryBoard() {
   return (
-    <div className="relative mx-auto w-full max-w-sm rounded-xl2 border border-teal-dark/40 bg-teal-dark p-6 shadow-cardHover">
+    <div className="relative mx-auto w-full max-w-sm rounded-xl2 border border-maroon-dark/40 bg-maroon-dark p-6 shadow-cardHover">
       <div className="mb-4 flex items-center justify-between">
         <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">Directory</span>
         <span className="h-2 w-2 rounded-full bg-gold shadow-[0_0_12px_2px_rgba(217,164,65,0.7)]" />

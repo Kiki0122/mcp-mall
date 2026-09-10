@@ -8,27 +8,27 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Core palette — warm ivory + deep emerald-teal signature accent
-        // (deliberately avoiding the generic cream+terracotta / black+neon defaults)
-        ivory: '#FAFAF8',
-        surface: '#FFFFFF',
-        ink: '#1C1B1F',
-        'ink-soft': '#6B6B70',
-        border: '#E5E2DA',
-        teal: {
-          DEFAULT: '#1F5C57',
-          soft: '#E7F0EE',
-          dark: '#123936',
+        // Core palette — warm ivory + elegant maroon-red signature accent
+        // Maroon is used for navigation states, buttons, focus accents, and section highlights.
+        ivory: '#FBF8F6',
+        surface: '#FFFDFC',
+        ink: '#231A1D',
+        'ink-soft': '#74666A',
+        border: '#E8DDDF',
+        maroon: {
+          DEFAULT: '#7A1F2B',
+          soft: '#F4E6E9',
+          dark: '#4E1018',
         },
         gold: {
-          DEFAULT: '#D9A441',
-          soft: '#FBF1DD',
+          DEFAULT: '#C89B3C',
+          soft: '#F8EED8',
         },
         // Dark mode surfaces
         night: {
-          bg: '#14181A',
-          surface: '#1C2224',
-          ink: '#F2F1EC',
+          bg: '#171214',
+          surface: '#21191C',
+          ink: '#F7F1F2',
         },
       },
       fontFamily: {

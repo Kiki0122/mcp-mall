@@ -15,7 +15,7 @@ export default function SearchFilterBar({ search, onSearchChange, categories, ac
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder="Search tenants by name..."
           className="w-full rounded-full border border-border bg-surface py-3 pl-11 pr-4 text-sm text-ink
-                     placeholder:text-ink-soft/60 focus:border-teal dark:border-white/10 dark:bg-night-surface dark:text-night-ink"
+                     placeholder:text-ink-soft/60 focus:border-maroon dark:border-white/10 dark:bg-night-surface dark:text-night-ink"
         />
       </div>
 
@@ -23,7 +23,7 @@ export default function SearchFilterBar({ search, onSearchChange, categories, ac
         <button
           onClick={() => onCategoryChange('')}
           className={`rounded-full px-4 py-2 text-xs font-medium transition-colors duration-200
-            ${activeCategory === '' ? 'bg-teal text-white' : 'border border-border text-ink-soft hover:border-teal hover:text-teal dark:border-white/10 dark:text-night-ink/70'}`}
+            ${activeCategory === '' ? 'bg-maroon text-white' : 'border border-border text-ink-soft hover:border-maroon hover:text-maroon dark:border-white/10 dark:text-night-ink/70'}`}
         >
           All Categories
         </button>
@@ -32,7 +32,7 @@ export default function SearchFilterBar({ search, onSearchChange, categories, ac
             key={cat.slug}
             onClick={() => onCategoryChange(cat.slug)}
             className={`rounded-full px-4 py-2 text-xs font-medium transition-colors duration-200
-              ${activeCategory === cat.slug ? 'bg-teal text-white' : 'border border-border text-ink-soft hover:border-teal hover:text-teal dark:border-white/10 dark:text-night-ink/70'}`}
+              ${activeCategory === cat.slug ? 'bg-maroon text-white' : 'border border-border text-ink-soft hover:border-maroon hover:text-maroon dark:border-white/10 dark:text-night-ink/70'}`}
           >
             {cat.name}
           </button>

@@ -10,8 +10,14 @@ const MEDIA_ORIGIN = API_URL.replace(/\/api\/?$/, '');
 
 export function getMediaUrl(path) {
   if (!path) return null;
-  if (/^https?:\/\//i.test(path)) return path; // already a full URL
-  return `${MEDIA_ORIGIN}${path}`;
+
+  // Keep fully-qualified URLs untouched (useful if images later move to a CDN).
+  if (/^https?:\/\//i.test(path)) return path;
+
+  // The upload API normally returns `/uploads/file.jpg`, but normalizing here
+  // also makes `uploads/file.jpg` work and avoids accidental double slashes.
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+  return `${MEDIA_ORIGIN}${normalizedPath}`;
 }
 
 async function request(path, options = {}) {

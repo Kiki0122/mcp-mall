@@ -12,7 +12,7 @@ export default function TenantDetail({ tenant, notFound }) {
         <main className="mx-auto max-w-2xl px-6 py-24 text-center">
           <h1 className="font-display text-2xl font-semibold text-ink dark:text-night-ink">Tenant not found</h1>
           <p className="mt-2 text-sm text-ink-soft">This tenant may have moved or closed.</p>
-          <Link href="/tenants" className="mt-6 inline-block text-sm font-medium text-teal hover:underline">
+          <Link href="/tenants" className="mt-6 inline-block text-sm font-medium text-maroon hover:underline">
             ← Back to directory
           </Link>
         </main>
@@ -29,7 +29,7 @@ export default function TenantDetail({ tenant, notFound }) {
       <Navbar />
 
       <main>
-        <div className="relative h-56 w-full bg-teal-soft dark:bg-white/5 md:h-72">
+        <div className="relative h-56 w-full bg-maroon-soft dark:bg-white/5 md:h-72">
           {cover_url ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={getMediaUrl(cover_url)} alt={`${name} cover`} className="h-full w-full object-cover" />
@@ -43,11 +43,11 @@ export default function TenantDetail({ tenant, notFound }) {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={getMediaUrl(logo_url)} alt={`${name} logo`} className="h-14 w-14 object-contain" />
               ) : (
-                <span className="font-display text-3xl font-semibold text-teal">{name.charAt(0)}</span>
+                <span className="font-display text-3xl font-semibold text-maroon">{name.charAt(0)}</span>
               )}
             </div>
             <div className="pb-2">
-              <Link href="/tenants" className="text-xs font-medium text-teal hover:underline">← Back to directory</Link>
+              <Link href="/tenants" className="text-xs font-medium text-maroon hover:underline">← Back to directory</Link>
               <h1 className="font-display text-3xl font-semibold text-ink dark:text-night-ink">{name}</h1>
             </div>
           </div>

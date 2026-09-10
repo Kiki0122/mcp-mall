@@ -45,7 +45,7 @@ export default function TenantsPage() {
       <Navbar />
 
       <main className="mx-auto max-w-7xl px-6 py-14">
-        <span className="font-mono text-xs uppercase tracking-widest text-teal">Directory</span>
+        <span className="font-mono text-xs uppercase tracking-widest text-maroon">Directory</span>
         <h1 className="mt-2 font-display text-4xl font-semibold text-ink dark:text-night-ink">All Tenants</h1>
         <p className="mt-2 max-w-lg text-sm text-ink-soft dark:text-night-ink/70">
           Search by name or filter by category to find exactly what you're looking for.
@@ -83,7 +83,7 @@ export default function TenantsPage() {
                 key={p}
                 onClick={() => setPage(p)}
                 className={`h-9 w-9 rounded-full text-sm font-medium transition-colors duration-200
-                  ${p === page ? 'bg-teal text-white' : 'text-ink-soft hover:bg-teal-soft dark:text-night-ink/70'}`}
+                  ${p === page ? 'bg-maroon text-white' : 'text-ink-soft hover:bg-maroon-soft dark:text-night-ink/70'}`}
               >
                 {p}
               </button>

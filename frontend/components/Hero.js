@@ -5,7 +5,7 @@ export default function Hero() {
   return (
     <section className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 md:grid-cols-2 md:py-24">
       <div>
-        <span className="inline-block rounded-full bg-teal-soft px-3 py-1 font-mono text-xs uppercase tracking-widest text-teal dark:bg-white/5 dark:text-teal">
+        <span className="inline-block rounded-full bg-maroon-soft px-3 py-1 font-mono text-xs uppercase tracking-widest text-maroon dark:bg-white/5 dark:text-maroon">
           Open daily · 10:00 – 22:00
         </span>
 
@@ -23,13 +23,13 @@ export default function Hero() {
         <div className="mt-8 flex flex-wrap gap-4">
           <Link
             href="/tenants"
-            className="rounded-full bg-teal px-6 py-3 text-sm font-medium text-white transition-transform duration-200 hover:scale-[1.03] hover:bg-teal-dark"
+            className="rounded-full bg-maroon px-6 py-3 text-sm font-medium text-white transition-transform duration-200 hover:scale-[1.03] hover:bg-maroon-dark"
           >
             Explore Tenants
           </Link>
           <Link
             href="/events"
-            className="rounded-full border border-border px-6 py-3 text-sm font-medium text-ink transition-colors duration-200 hover:border-teal hover:text-teal dark:border-white/15 dark:text-night-ink"
+            className="rounded-full border border-border px-6 py-3 text-sm font-medium text-ink transition-colors duration-200 hover:border-maroon hover:text-maroon dark:border-white/15 dark:text-night-ink"
           >
             View Events
           </Link>

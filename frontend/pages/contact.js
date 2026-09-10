@@ -28,7 +28,7 @@ export default function ContactPage() {
       <Navbar />
 
       <main className="mx-auto max-w-7xl px-6 py-14">
-        <span className="font-mono text-xs uppercase tracking-widest text-teal">Get in touch</span>
+        <span className="font-mono text-xs uppercase tracking-widest text-maroon">Get in touch</span>
         <h1 className="mt-2 font-display text-4xl font-semibold text-ink dark:text-night-ink">Contact & Location</h1>
 
         <div className="mt-10 grid gap-10 md:grid-cols-2">
@@ -51,7 +51,7 @@ export default function ContactPage() {
               <p><span className="font-medium text-ink dark:text-night-ink">Phone:</span> +62 812-0000-0000</p>
               <p>
                 <span className="font-medium text-ink dark:text-night-ink">WhatsApp:</span>{' '}
-                <a href="https://wa.me/628120000000" target="_blank" rel="noreferrer" className="text-teal hover:underline">
+                <a href="https://wa.me/628120000000" target="_blank" rel="noreferrer" className="text-maroon hover:underline">
                   Chat with us
                 </a>
               </p>
@@ -73,19 +73,19 @@ export default function ContactPage() {
                 value={form.message}
                 onChange={handleChange}
                 className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-ink
-                           focus:border-teal dark:border-white/10 dark:bg-night-surface dark:text-night-ink"
+                           focus:border-maroon dark:border-white/10 dark:bg-night-surface dark:text-night-ink"
               />
             </div>
 
             <button
               type="submit"
               disabled={status.state === 'loading'}
-              className="w-full rounded-full bg-teal px-6 py-3 text-sm font-medium text-white transition-colors duration-200 hover:bg-teal-dark disabled:opacity-60"
+              className="w-full rounded-full bg-maroon px-6 py-3 text-sm font-medium text-white transition-colors duration-200 hover:bg-maroon-dark disabled:opacity-60"
             >
               {status.state === 'loading' ? 'Sending…' : 'Send message'}
             </button>
 
-            {status.state === 'success' && <p className="text-sm text-teal">{status.message}</p>}
+            {status.state === 'success' && <p className="text-sm text-maroon">{status.message}</p>}
             {status.state === 'error' && <p className="text-sm text-red-500">{status.message}</p>}
           </form>
         </div>
@@ -107,7 +107,7 @@ function Field({ label, name, value, onChange, type = 'text', required }) {
         onChange={onChange}
         required={required}
         className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-ink
-                   focus:border-teal dark:border-white/10 dark:bg-night-surface dark:text-night-ink"
+                   focus:border-maroon dark:border-white/10 dark:bg-night-surface dark:text-night-ink"
       />
     </div>
   );

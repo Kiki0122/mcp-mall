@@ -111,7 +111,7 @@ export default function AdminEvents() {
             </div>
 
             <div className="md:col-span-2 flex items-center gap-3">
-              <button type="submit" className="rounded-full bg-teal px-6 py-2.5 text-sm font-medium text-white hover:bg-teal-dark">
+              <button type="submit" className="rounded-full bg-maroon px-6 py-2.5 text-sm font-medium text-white hover:bg-maroon-dark">
                 {editingId ? 'Save changes' : 'Create event'}
               </button>
               {editingId && (
@@ -119,7 +119,7 @@ export default function AdminEvents() {
                   Cancel
                 </button>
               )}
-              {message && <span className="text-sm text-teal">{message}</span>}
+              {message && <span className="text-sm text-maroon">{message}</span>}
             </div>
           </form>
 
@@ -132,7 +132,7 @@ export default function AdminEvents() {
                   <p className="text-xs text-ink-soft">{new Date(ev.start_date).toLocaleString()} — {new Date(ev.end_date).toLocaleString()}</p>
                 </div>
                 <div className="flex gap-3 text-sm">
-                  <button onClick={() => handleEdit(ev)} className="text-teal hover:underline">Edit</button>
+                  <button onClick={() => handleEdit(ev)} className="text-maroon hover:underline">Edit</button>
                   <button onClick={() => handleDelete(ev.id)} className="text-red-500 hover:underline">Delete</button>
                 </div>
               </div>

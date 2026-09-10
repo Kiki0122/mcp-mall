@@ -25,12 +25,12 @@ body {
 
 /* Visible keyboard focus ring everywhere, respecting accessibility */
 :focus-visible {
-  outline: 2px solid #1F5C57;
+  outline: 2px solid #7A1F2B;
   outline-offset: 2px;
 }
 
 .dark :focus-visible {
-  outline-color: #6FBFB6;
+  outline-color: #DCA3AC;
 }
 
 /* Respect reduced-motion preference */

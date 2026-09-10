@@ -11,7 +11,7 @@ export default function FoodPage({ tenants }) {
       <Navbar />
 
       <main className="mx-auto max-w-7xl px-6 py-14">
-        <span className="font-mono text-xs uppercase tracking-widest text-teal">Hungry?</span>
+        <span className="font-mono text-xs uppercase tracking-widest text-maroon">Hungry?</span>
         <h1 className="mt-2 font-display text-4xl font-semibold text-ink dark:text-night-ink">Food & Dining</h1>
         <p className="mt-2 max-w-lg text-sm text-ink-soft dark:text-night-ink/70">
           From quick bites to sit-down dinners — every restaurant and café at MCP Mall, with ratings and floor locations.

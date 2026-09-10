@@ -145,7 +145,7 @@ export default function AdminTenants() {
             </div>
 
             <div className="md:col-span-2 flex items-center gap-3">
-              <button type="submit" className="rounded-full bg-teal px-6 py-2.5 text-sm font-medium text-white hover:bg-teal-dark">
+              <button type="submit" className="rounded-full bg-maroon px-6 py-2.5 text-sm font-medium text-white hover:bg-maroon-dark">
                 {editingId ? 'Save changes' : 'Create tenant'}
               </button>
               {editingId && (
@@ -153,14 +153,14 @@ export default function AdminTenants() {
                   Cancel
                 </button>
               )}
-              {message && <span className="text-sm text-teal">{message}</span>}
+              {message && <span className="text-sm text-maroon">{message}</span>}
             </div>
           </form>
 
           <h2 className="mt-12 font-display text-2xl font-semibold text-ink dark:text-night-ink">All Tenants ({tenants.length})</h2>
           <div className="mt-4 overflow-x-auto rounded-xl2 border border-border dark:border-white/10">
             <table className="w-full text-left text-sm">
-              <thead className="bg-teal-soft text-ink-soft dark:bg-white/5">
+              <thead className="bg-maroon-soft text-ink-soft dark:bg-white/5">
                 <tr>
                   <th className="px-4 py-3">Name</th>
                   <th className="px-4 py-3">Category</th>
@@ -177,7 +177,7 @@ export default function AdminTenants() {
                     <td className="px-4 py-3 text-ink-soft">{t.floor}</td>
                     <td className="px-4 py-3 text-ink-soft">★ {Number(t.rating).toFixed(1)}</td>
                     <td className="px-4 py-3">
-                      <button onClick={() => handleEdit(t)} className="mr-3 text-teal hover:underline">Edit</button>
+                      <button onClick={() => handleEdit(t)} className="mr-3 text-maroon hover:underline">Edit</button>
                       <button onClick={() => handleDelete(t.id)} className="text-red-500 hover:underline">Delete</button>
                     </td>
                   </tr>
@@ -197,9 +197,9 @@ export function AdminNav({ onLogout }) {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <p className="font-display font-semibold text-ink dark:text-night-ink">MCP Mall Admin</p>
         <nav className="flex items-center gap-6 text-sm">
-          <Link href="/admin" className="text-ink-soft hover:text-teal">Tenants</Link>
-          <Link href="/admin/events" className="text-ink-soft hover:text-teal">Events</Link>
-          <Link href="/" className="text-ink-soft hover:text-teal">View site</Link>
+          <Link href="/admin" className="text-ink-soft hover:text-maroon">Tenants</Link>
+          <Link href="/admin/events" className="text-ink-soft hover:text-maroon">Events</Link>
+          <Link href="/" className="text-ink-soft hover:text-maroon">View site</Link>
           <button onClick={onLogout} className="text-red-500 hover:underline">Log out</button>
         </nav>
       </div>

@@ -34,8 +34,8 @@ export default function Navbar() {
             <li key={link.href}>
               <Link
                 href={link.href}
-                className={`text-sm font-medium transition-colors duration-200 hover:text-teal
-                  ${router.pathname.startsWith(link.href) ? 'text-teal' : 'text-ink-soft dark:text-night-ink/70'}`}
+                className={`text-sm font-medium transition-colors duration-200 hover:text-maroon
+                  ${router.pathname.startsWith(link.href) ? 'text-maroon' : 'text-ink-soft dark:text-night-ink/70'}`}
               >
                 {link.label}
               </Link>
@@ -47,7 +47,7 @@ export default function Navbar() {
           <ThemeToggle />
           <Link
             href="/tenants"
-            className="rounded-full bg-teal px-5 py-2 text-sm font-medium text-white transition-transform duration-200 hover:scale-[1.03] hover:bg-teal-dark"
+            className="rounded-full bg-maroon px-5 py-2 text-sm font-medium text-white transition-transform duration-200 hover:scale-[1.03] hover:bg-maroon-dark"
           >
             Explore Tenants
           </Link>
@@ -76,7 +76,7 @@ export default function Navbar() {
               <Link
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="block rounded-lg px-2 py-3 text-sm font-medium text-ink-soft hover:bg-teal-soft hover:text-teal dark:text-night-ink/70"
+                className="block rounded-lg px-2 py-3 text-sm font-medium text-ink-soft hover:bg-maroon-soft hover:text-maroon dark:text-night-ink/70"
               >
                 {link.label}
               </Link>

@@ -31,7 +31,7 @@ export default function AdminLogin() {
       <main className="flex min-h-screen items-center justify-center bg-ivory px-6 dark:bg-night-bg">
         <form onSubmit={handleSubmit} className="w-full max-w-sm rounded-xl2 border border-border p-8 dark:border-white/10">
           <p className="font-display text-xl font-semibold text-ink dark:text-night-ink">
-            MCP <span className="text-teal">Mall</span> Admin
+            MCP <span className="text-maroon">Mall</span> Admin
           </p>
           <p className="mt-1 text-sm text-ink-soft">Sign in to manage tenants and events.</p>
 
@@ -59,7 +59,7 @@ export default function AdminLogin() {
           <button
             type="submit"
             disabled={loading}
-            className="mt-6 w-full rounded-full bg-teal px-6 py-3 text-sm font-medium text-white hover:bg-teal-dark disabled:opacity-60"
+            className="mt-6 w-full rounded-full bg-maroon px-6 py-3 text-sm font-medium text-white hover:bg-maroon-dark disabled:opacity-60"
           >
             {loading ? 'Signing in…' : 'Sign in'}
           </button>

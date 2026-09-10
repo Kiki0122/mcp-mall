@@ -123,7 +123,7 @@ Protected routes expect `Authorization: Bearer <token>` (token returned by
 
 ## Design notes
 
-- Palette: warm ivory background, deep emerald-teal accent, gold for
+- Palette: warm ivory background, deep maroon-red accent, gold for
   promotions/ratings — chosen to feel upscale and mall-like rather than a
   generic SaaS template.
 - Typography: Fraunces (display) + Inter (body) + IBM Plex Mono (floor/unit
