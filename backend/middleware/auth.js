@@ -18,4 +18,16 @@ function requireAuth(req, res, next) {
   }
 }
 
+function requireRole(...allowedRoles) {
+  return (req, res, next) => {
+    if (!req.admin || !allowedRoles.includes(req.admin.role)) {
+      return res.status(403).json({ error: 'Forbidden: insufficient permissions.' });
+    }
+    next();
+  };
+}
+
+requireAuth.requireAuth = requireAuth;
+requireAuth.requireRole = requireRole;
+
 module.exports = requireAuth;
