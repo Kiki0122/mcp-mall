@@ -9,11 +9,15 @@ function requireAuth(req, res, next) {
     return res.status(401).json({ error: 'Missing authentication token.' });
   }
 
+  if (!process.env.JWT_SECRET) {
+    return res.status(500).json({ error: 'Server JWT configuration is missing.' });
+  }
+
   try {
     const payload = jwt.verify(token, process.env.JWT_SECRET);
     req.admin = payload; // { id, email, role }
     next();
-  } catch (err) {
+  } catch {
     return res.status(401).json({ error: 'Invalid or expired token.' });
   }
 }

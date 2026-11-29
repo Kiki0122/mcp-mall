@@ -21,10 +21,15 @@ exports.getAll = async (req, res) => {
 // POST /api/promotions (admin)
 exports.create = async (req, res) => {
   try {
-    const { tenant_id, title, description, discount, banner_url, start_date, end_date } = req.body;
+    const title = req.body.title?.trim();
+    const { tenant_id, description, discount, banner_url, start_date, end_date } = req.body;
     if (!title || !start_date || !end_date) {
       return res.status(400).json({ error: 'title, start_date and end_date are required.' });
     }
+    if (new Date(start_date) > new Date(end_date)) {
+      return res.status(400).json({ error: 'end_date must be on or after start_date.' });
+    }
+
     const [result] = await pool.query(
       `INSERT INTO promotions (tenant_id, title, description, discount, banner_url, start_date, end_date)
        VALUES (?, ?, ?, ?, ?, ?, ?)`,
@@ -39,7 +44,9 @@ exports.create = async (req, res) => {
 // DELETE /api/promotions/:id (admin)
 exports.remove = async (req, res) => {
   try {
-    await pool.query('DELETE FROM promotions WHERE id = ?', [req.params.id]);
+    const [result] = await pool.query('DELETE FROM promotions WHERE id = ?', [req.params.id]);
+    if (!result.affectedRows) return res.status(404).json({ error: 'Promotion not found.' });
+
     res.json({ message: 'Promotion deleted.' });
   } catch (err) {
     res.status(500).json({ error: 'Failed to delete promotion.', details: err.message });

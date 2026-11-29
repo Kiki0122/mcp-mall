@@ -20,6 +20,15 @@ export function getMediaUrl(path) {
   return `${MEDIA_ORIGIN}${normalizedPath}`;
 }
 
+/** Builds a clean query string while omitting null, undefined, and empty values. */
+function buildQueryString(params = {}) {
+  const entries = Object.entries(params).filter(
+    ([, value]) => value !== undefined && value !== null && value !== ''
+  );
+  const qs = new URLSearchParams(entries).toString();
+  return qs ? `?${qs}` : '';
+}
+
 async function request(path, options = {}) {
   // Pull `headers` out separately so it isn't clobbered by the `...rest` spread below.
   const { headers: customHeaders, ...rest } = options;
@@ -36,33 +45,49 @@ async function request(path, options = {}) {
   return data;
 }
 
+/** Uploads an image file via multipart/form-data and returns `{ url }`. */
+async function uploadImage(file, token) {
+  const body = new FormData();
+  body.append('image', file);
+
+  const res = await fetch(`${API_URL}/upload`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}` },
+    body,
+  });
+
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data.error || `Upload failed with status ${res.status}`);
+  }
+  return data;
+}
+
 export const api = {
   // Public reads
-  getTenants: (params = {}) => {
-    const qs = new URLSearchParams(params).toString();
-    return request(`/tenants${qs ? `?${qs}` : ''}`);
-  },
+  getTenants: (params = {}) => request(`/tenants${buildQueryString(params)}`),
   getTenant: (slug) => request(`/tenants/${slug}`),
   getCategories: () => request('/categories'),
-  getEvents: (params = {}) => {
-    const qs = new URLSearchParams(params).toString();
-    return request(`/events${qs ? `?${qs}` : ''}`);
-  },
+  getEvents: (params = {}) => request(`/events${buildQueryString(params)}`),
   getEvent: (slug) => request(`/events/${slug}`),
-  getPromotions: (params = {}) => {
-    const qs = new URLSearchParams(params).toString();
-    return request(`/promotions${qs ? `?${qs}` : ''}`);
-  },
+  getPromotions: (params = {}) => request(`/promotions${buildQueryString(params)}`),
   submitContact: (payload) => request('/contact', { method: 'POST', body: JSON.stringify(payload) }),
 
   // Admin (token-protected)
   login: (payload) => request('/auth/login', { method: 'POST', body: JSON.stringify(payload) }),
-  createTenant: (payload, token) => request('/tenants', { method: 'POST', body: JSON.stringify(payload), headers: { Authorization: `Bearer ${token}` } }),
-  updateTenant: (id, payload, token) => request(`/tenants/${id}`, { method: 'PUT', body: JSON.stringify(payload), headers: { Authorization: `Bearer ${token}` } }),
-  deleteTenant: (id, token) => request(`/tenants/${id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } }),
-  createEvent: (payload, token) => request('/events', { method: 'POST', body: JSON.stringify(payload), headers: { Authorization: `Bearer ${token}` } }),
-  updateEvent: (id, payload, token) => request(`/events/${id}`, { method: 'PUT', body: JSON.stringify(payload), headers: { Authorization: `Bearer ${token}` } }),
-  deleteEvent: (id, token) => request(`/events/${id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } }),
+  uploadImage,
+  createTenant: (payload, token) =>
+    request('/tenants', { method: 'POST', body: JSON.stringify(payload), headers: { Authorization: `Bearer ${token}` } }),
+  updateTenant: (id, payload, token) =>
+    request(`/tenants/${id}`, { method: 'PUT', body: JSON.stringify(payload), headers: { Authorization: `Bearer ${token}` } }),
+  deleteTenant: (id, token) =>
+    request(`/tenants/${id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } }),
+  createEvent: (payload, token) =>
+    request('/events', { method: 'POST', body: JSON.stringify(payload), headers: { Authorization: `Bearer ${token}` } }),
+  updateEvent: (id, payload, token) =>
+    request(`/events/${id}`, { method: 'PUT', body: JSON.stringify(payload), headers: { Authorization: `Bearer ${token}` } }),
+  deleteEvent: (id, token) =>
+    request(`/events/${id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } }),
 };
 
 export default API_URL;

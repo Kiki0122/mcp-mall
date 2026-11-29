@@ -9,8 +9,14 @@ if (!password) {
   process.exit(1);
 }
 
-bcrypt.hash(password, 10).then((hash) => {
-  console.log('\nBcrypt hash:\n');
-  console.log(hash);
-  console.log('\nUse this in an INSERT/UPDATE for the admin_users table.\n');
-});
+bcrypt
+  .hash(password, 10)
+  .then((hash) => {
+    console.log('\nBcrypt hash:\n');
+    console.log(hash);
+    console.log('\nUse this in an INSERT/UPDATE for the admin_users table.\n');
+  })
+  .catch((err) => {
+    console.error('Failed to hash password:', err.message);
+    process.exit(1);
+  });

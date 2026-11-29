@@ -23,20 +23,33 @@ export default function TenantsPage() {
   // Reset to page 1 whenever the search or category changes
   useEffect(() => { setPage(1); }, [search, category]);
 
-  // Fetch tenants whenever filters/page change (debounced for search typing)
+  // Fetch tenants whenever filters/page change (debounced + guarded against stale responses)
   useEffect(() => {
+    let cancelled = false;
     setLoading(true);
+
     const timeout = setTimeout(() => {
       api
         .getTenants({ search, category, page, limit: 12 })
         .then((res) => {
-          setTenants(res.data);
-          setPagination(res.pagination);
+          if (cancelled) return;
+          setTenants(res.data || []);
+          setPagination(res.pagination || { totalPages: 1 });
         })
-        .catch(() => setTenants([]))
-        .finally(() => setLoading(false));
+        .catch(() => {
+          if (cancelled) return;
+          setTenants([]);
+          setPagination({ totalPages: 1 });
+        })
+        .finally(() => {
+          if (!cancelled) setLoading(false);
+        });
     }, 300);
-    return () => clearTimeout(timeout);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timeout);
+    };
   }, [search, category, page]);
 
   return (

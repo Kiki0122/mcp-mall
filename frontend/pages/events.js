@@ -52,8 +52,8 @@ export async function getServerSideProps() {
       api.getEvents({ upcoming: 'true' }),
       api.getPromotions({ active: 'true' }),
     ]);
-    return { props: { events, promotions } };
-  } catch (err) {
+    return { props: { events: events || [], promotions: promotions || [] } };
+  } catch {
     return { props: { events: [], promotions: [] } };
   }
 }

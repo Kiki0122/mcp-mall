@@ -65,8 +65,11 @@ export default function ContactPage() {
             <Field label="Email" name="email" type="email" value={form.email} onChange={handleChange} required />
             <Field label="Phone (optional)" name="phone" value={form.phone} onChange={handleChange} />
             <div>
-              <label className="mb-1 block text-xs font-medium text-ink-soft dark:text-night-ink/60">Message</label>
+              <label htmlFor="contact-message" className="mb-1 block text-xs font-medium text-ink-soft dark:text-night-ink/60">
+                Message
+              </label>
               <textarea
+                id="contact-message"
                 name="message"
                 rows={5}
                 required
@@ -97,10 +100,14 @@ export default function ContactPage() {
 }
 
 function Field({ label, name, value, onChange, type = 'text', required }) {
+  const inputId = `contact-${name}`;
   return (
     <div>
-      <label className="mb-1 block text-xs font-medium text-ink-soft dark:text-night-ink/60">{label}</label>
+      <label htmlFor={inputId} className="mb-1 block text-xs font-medium text-ink-soft dark:text-night-ink/60">
+        {label}
+      </label>
       <input
+        id={inputId}
         type={type}
         name={name}
         value={value}

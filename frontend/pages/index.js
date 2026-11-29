@@ -110,7 +110,7 @@ export async function getServerSideProps() {
         activePromotions: (promotionsRes || []).slice(0, 3),
       },
     };
-  } catch (err) {
+  } catch {
     // Backend may not be running yet — fail gracefully with empty sections
     // instead of a hard crash, so the page always renders.
     return { props: { featuredTenants: [], upcomingEvents: [], activePromotions: [] } };

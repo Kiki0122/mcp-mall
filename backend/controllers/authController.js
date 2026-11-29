@@ -5,9 +5,13 @@ const pool = require('../config/db');
 // POST /api/auth/login
 exports.login = async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const email = req.body.email?.trim();
+    const { password } = req.body;
     if (!email || !password) {
       return res.status(400).json({ error: 'Email and password are required.' });
+    }
+    if (!process.env.JWT_SECRET) {
+      return res.status(500).json({ error: 'Server JWT configuration is missing.' });
     }
 
     const [rows] = await pool.query('SELECT * FROM admin_users WHERE email = ?', [email]);

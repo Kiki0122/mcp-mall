@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
@@ -7,6 +7,16 @@ import { api, getMediaUrl } from '@/lib/api';
 
 export default function TenantDetail({ tenant, notFound }) {
   const [previewOpen, setPreviewOpen] = useState(false);
+
+  // Allow closing the cover lightbox modal with the Escape key
+  useEffect(() => {
+    if (!previewOpen) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setPreviewOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [previewOpen]);
 
   if (notFound) {
     return (
@@ -89,7 +99,7 @@ export default function TenantDetail({ tenant, notFound }) {
                 </>
               ) : (
                 <div className="flex flex-col items-center justify-center text-center">
-                  <span className="font-display text-6xl font-semibold text-maroon/40">{name.charAt(0)}</span>
+                  <span className="font-display text-6xl font-semibold text-maroon/40">{name?.charAt(0) || '?'}</span>
                   <span className="mt-2 font-mono text-xs uppercase tracking-wider text-ink-soft/60">No poster uploaded</span>
                 </div>
               )}
@@ -104,7 +114,7 @@ export default function TenantDetail({ tenant, notFound }) {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={logoSrc} alt={`${name} logo`} className="h-full w-full object-contain" />
                     ) : (
-                      <span className="font-display text-3xl font-semibold text-maroon">{name.charAt(0)}</span>
+                      <span className="font-display text-3xl font-semibold text-maroon">{name?.charAt(0) || '?'}</span>
                     )}
                   </div>
 
@@ -238,7 +248,7 @@ export async function getServerSideProps({ params }) {
   try {
     const tenant = await api.getTenant(params.slug);
     return { props: { tenant } };
-  } catch (err) {
+  } catch {
     return { props: { notFound: true, tenant: null } };
   }
 }

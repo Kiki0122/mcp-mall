@@ -14,7 +14,12 @@ const uploadRoutes = require('./routes/upload');
 const app = express();
 
 // --- Core middleware ---
-app.use(cors({ origin: (process.env.CORS_ORIGIN || '*').split(',') }));
+const corsOrigins = (process.env.CORS_ORIGIN || '*')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+app.use(cors({ origin: corsOrigins.length === 1 && corsOrigins[0] === '*' ? '*' : corsOrigins }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -36,9 +41,15 @@ app.get('/api/health', (req, res) => res.json({ status: 'ok', message: 'MCP Mall
 // 404 handler
 app.use((req, res) => res.status(404).json({ error: 'Route not found.' }));
 
-// Global error handler
-app.use((err, req, res, next) => {
+// Global error handler (must keep 4 arguments so Express treats it as error middleware)
+app.use((err, req, res, _next) => {
   console.error(err);
+
+  // Return 400 for upload size/type validation errors instead of generic 500
+  if (err.name === 'MulterError' || err.message?.includes('Only image files')) {
+    return res.status(400).json({ error: err.message });
+  }
+
   res.status(500).json({ error: 'Something went wrong on the server.', details: err.message });
 });
 

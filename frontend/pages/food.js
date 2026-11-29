@@ -34,8 +34,8 @@ export default function FoodPage({ tenants }) {
 export async function getServerSideProps() {
   try {
     const res = await api.getTenants({ category: 'food', limit: 50 });
-    return { props: { tenants: res.data } };
-  } catch (err) {
+    return { props: { tenants: res.data || [] } };
+  } catch {
     return { props: { tenants: [] } };
   }
 }

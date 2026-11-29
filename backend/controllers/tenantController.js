@@ -1,18 +1,43 @@
 const pool = require('../config/db');
-const slugify = (s) => s.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+const { slugify, buildUpdateClause } = require('../utils/helpers');
+
+const TENANT_UPDATE_FIELDS = [
+  'name', 'slug', 'category_id', 'description', 'floor', 'unit_number',
+  'opening_hours', 'phone', 'is_featured', 'rating', 'logo_url', 'cover_url', 'status',
+];
+
+/**
+ * Normalizes pagination query parameters to positive integers within safe bounds,
+ * preventing NaN or negative offsets in SQL LIMIT/OFFSET clauses.
+ */
+function parsePagination(page, limit) {
+  const pageNum = Math.max(1, parseInt(page, 10) || 1);
+  const limitNum = Math.min(100, Math.max(1, parseInt(limit, 10) || 12));
+  return { page: pageNum, limit: limitNum, offset: (pageNum - 1) * limitNum };
+}
+
+/** Coerces rating input into a clamped 0..5 number, or falls back to defaultRating. */
+function normalizeRating(value, fallback = null) {
+  if (value === undefined || value === null || value === '') return fallback;
+  const parsed = Number(value);
+  if (Number.isNaN(parsed)) return fallback;
+  return Math.min(5, Math.max(0, parsed));
+}
 
 // GET /api/tenants?search=&category=&page=&limit=&featured=
 exports.getAll = async (req, res) => {
   try {
-    const { search = '', category = '', featured, page = 1, limit = 12 } = req.query;
-    const offset = (Math.max(1, Number(page)) - 1) * Number(limit);
+    const { search = '', category = '', featured } = req.query;
+    const { page, limit, offset } = parsePagination(req.query.page, req.query.limit);
 
+    // Build dynamic WHERE filters while keeping every user input parameterized
     const where = ["t.status = 'active'"];
     const params = [];
 
-    if (search) {
+    if (search.trim()) {
+      const term = `%${search.trim()}%`;
       where.push('(t.name LIKE ? OR t.description LIKE ?)');
-      params.push(`%${search}%`, `%${search}%`);
+      params.push(term, term);
     }
     if (category) {
       where.push('c.slug = ?');
@@ -22,27 +47,37 @@ exports.getAll = async (req, res) => {
       where.push('t.is_featured = TRUE');
     }
 
-    const whereClause = where.length ? `WHERE ${where.join(' AND ')}` : '';
+    const whereClause = `WHERE ${where.join(' AND ')}`;
 
+    // Include editable detail columns so the Admin CMS edit form receives complete tenant records
     const [rows] = await pool.query(
-      `SELECT t.id, t.name, t.slug, t.logo_url, t.cover_url, t.floor, t.rating,
-              t.is_featured, c.name AS category, c.slug AS category_slug
+      `SELECT t.id, t.name, t.slug, t.category_id, t.description, t.logo_url, t.cover_url,
+              t.floor, t.unit_number, t.opening_hours, t.phone, t.rating, t.is_featured, t.status,
+              c.name AS category, c.slug AS category_slug
        FROM tenants t
        JOIN categories c ON c.id = t.category_id
        ${whereClause}
        ORDER BY t.is_featured DESC, t.name ASC
        LIMIT ? OFFSET ?`,
-      [...params, Number(limit), offset]
+      [...params, limit, offset]
     );
 
     const [[{ total }]] = await pool.query(
-      `SELECT COUNT(*) AS total FROM tenants t JOIN categories c ON c.id = t.category_id ${whereClause}`,
+      `SELECT COUNT(*) AS total
+       FROM tenants t
+       JOIN categories c ON c.id = t.category_id
+       ${whereClause}`,
       params
     );
 
     res.json({
       data: rows,
-      pagination: { page: Number(page), limit: Number(limit), total, totalPages: Math.ceil(total / limit) },
+      pagination: {
+        page,
+        limit,
+        total,
+        totalPages: Math.max(1, Math.ceil(total / limit)),
+      },
     });
   } catch (err) {
     res.status(500).json({ error: 'Failed to fetch tenants.', details: err.message });
@@ -54,14 +89,17 @@ exports.getBySlug = async (req, res) => {
   try {
     const [rows] = await pool.query(
       `SELECT t.*, c.name AS category, c.slug AS category_slug
-       FROM tenants t JOIN categories c ON c.id = t.category_id
+       FROM tenants t
+       JOIN categories c ON c.id = t.category_id
        WHERE t.slug = ?`,
       [req.params.slug]
     );
     if (!rows.length) return res.status(404).json({ error: 'Tenant not found.' });
 
     const [promotions] = await pool.query(
-      `SELECT * FROM promotions WHERE tenant_id = ? AND end_date >= CURDATE() ORDER BY start_date ASC`,
+      `SELECT * FROM promotions
+       WHERE tenant_id = ? AND end_date >= CURDATE()
+       ORDER BY start_date ASC`,
       [rows[0].id]
     );
 
@@ -74,8 +112,9 @@ exports.getBySlug = async (req, res) => {
 // POST /api/tenants (admin)
 exports.create = async (req, res) => {
   try {
+    const name = req.body.name?.trim();
     const {
-      name, category_id, description, floor, unit_number,
+      category_id, description, floor, unit_number,
       opening_hours, phone, is_featured, rating, logo_url, cover_url,
     } = req.body;
 
@@ -84,17 +123,33 @@ exports.create = async (req, res) => {
     }
 
     const slug = slugify(name);
+    if (!slug) return res.status(400).json({ error: 'Tenant name must contain alphanumeric characters.' });
+
     const [result] = await pool.query(
       `INSERT INTO tenants
         (name, slug, category_id, description, floor, unit_number, opening_hours, phone, is_featured, rating, logo_url, cover_url)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      [name, slug, category_id, description || null, floor || null, unit_number || null,
-        opening_hours || null, phone || null, !!is_featured, rating || 4.5,
-        logo_url || null, cover_url || null]
+      [
+        name,
+        slug,
+        category_id,
+        description || null,
+        floor || null,
+        unit_number || null,
+        opening_hours || null,
+        phone || null,
+        Boolean(is_featured),
+        normalizeRating(rating, 4.5),
+        logo_url || null,
+        cover_url || null,
+      ]
     );
 
     res.status(201).json({ id: result.insertId, slug });
   } catch (err) {
+    if (err.code === 'ER_DUP_ENTRY') {
+      return res.status(409).json({ error: 'A tenant with a similar name already exists.' });
+    }
     res.status(500).json({ error: 'Failed to create tenant.', details: err.message });
   }
 };
@@ -102,31 +157,39 @@ exports.create = async (req, res) => {
 // PUT /api/tenants/:id (admin)
 exports.update = async (req, res) => {
   try {
-    const fields = [
-      'name', 'category_id', 'description', 'floor', 'unit_number',
-      'opening_hours', 'phone', 'is_featured', 'rating', 'logo_url', 'cover_url', 'status',
-    ];
-    const updates = [];
-    const params = [];
+    const payload = { ...req.body };
 
-    fields.forEach((field) => {
-      if (req.body[field] !== undefined) {
-        updates.push(`${field} = ?`);
-        params.push(req.body[field]);
-      }
-    });
-
-    if (req.body.name) {
-      updates.push('slug = ?');
-      params.push(slugify(req.body.name));
+    // Keep slug in sync when name is updated; reject blank names
+    if (payload.name !== undefined) {
+      payload.name = String(payload.name).trim();
+      if (!payload.name) return res.status(400).json({ error: 'Tenant name cannot be empty.' });
+      payload.slug = slugify(payload.name);
+      if (!payload.slug) return res.status(400).json({ error: 'Tenant name must contain alphanumeric characters.' });
     }
+
+    const { updates, params } = buildUpdateClause(payload, TENANT_UPDATE_FIELDS, {
+      is_featured: (val) => Boolean(val),
+      rating: (val) => normalizeRating(val, 4.5),
+      description: (val) => val || null,
+      floor: (val) => val || null,
+      unit_number: (val) => val || null,
+      opening_hours: (val) => val || null,
+      phone: (val) => val || null,
+      logo_url: (val) => val || null,
+      cover_url: (val) => val || null,
+    });
 
     if (!updates.length) return res.status(400).json({ error: 'No fields to update.' });
 
     params.push(req.params.id);
-    await pool.query(`UPDATE tenants SET ${updates.join(', ')} WHERE id = ?`, params);
+    const [result] = await pool.query(`UPDATE tenants SET ${updates.join(', ')} WHERE id = ?`, params);
+    if (!result.affectedRows) return res.status(404).json({ error: 'Tenant not found.' });
+
     res.json({ message: 'Tenant updated.' });
   } catch (err) {
+    if (err.code === 'ER_DUP_ENTRY') {
+      return res.status(409).json({ error: 'A tenant with a similar name already exists.' });
+    }
     res.status(500).json({ error: 'Failed to update tenant.', details: err.message });
   }
 };
@@ -134,7 +197,9 @@ exports.update = async (req, res) => {
 // DELETE /api/tenants/:id (admin)
 exports.remove = async (req, res) => {
   try {
-    await pool.query('DELETE FROM tenants WHERE id = ?', [req.params.id]);
+    const [result] = await pool.query('DELETE FROM tenants WHERE id = ?', [req.params.id]);
+    if (!result.affectedRows) return res.status(404).json({ error: 'Tenant not found.' });
+
     res.json({ message: 'Tenant deleted.' });
   } catch (err) {
     res.status(500).json({ error: 'Failed to delete tenant.', details: err.message });
