@@ -24,6 +24,7 @@ export default function AdminTenants() {
   const [form, setForm] = useState(EMPTY_FORM);
   const [editingId, setEditingId] = useState(null);
   const [message, setMessage] = useState('');
+  const [fileInputKey, setFileInputKey] = useState(0);
 
   const loadData = useCallback(async () => {
     try {
@@ -77,6 +78,7 @@ export default function AdminTenants() {
       }
       setForm(EMPTY_FORM);
       setEditingId(null);
+      setFileInputKey((k) => k + 1);
       loadData();
     } catch (err) {
       setMessage(err.message);
@@ -164,8 +166,16 @@ export default function AdminTenants() {
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-ink-soft">Logo image</label>
-                  <input type="file" accept="image/*" onChange={(e) => handleImageUpload(e, 'logo_url')} className="text-xs" />
+                  <label htmlFor="tenant-logo" className="mb-1 block text-xs font-medium text-ink-soft">Logo image</label>
+                  <input
+                    key={`logo-${fileInputKey}`}
+                    id="tenant-logo"
+                    name="logo"
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => handleImageUpload(e, 'logo_url')}
+                    className="text-xs"
+                  />
                   {form.logo_url && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -176,8 +186,16 @@ export default function AdminTenants() {
                   )}
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-ink-soft">Cover image</label>
-                  <input type="file" accept="image/*" onChange={(e) => handleImageUpload(e, 'cover_url')} className="text-xs" />
+                  <label htmlFor="tenant-cover" className="mb-1 block text-xs font-medium text-ink-soft">Cover image</label>
+                  <input
+                    key={`cover-${fileInputKey}`}
+                    id="tenant-cover"
+                    name="cover"
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => handleImageUpload(e, 'cover_url')}
+                    className="text-xs"
+                  />
                   {form.cover_url && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -195,7 +213,7 @@ export default function AdminTenants() {
                   {editingId && (
                     <button
                       type="button"
-                      onClick={() => { setEditingId(null); setForm(EMPTY_FORM); }}
+                      onClick={() => { setEditingId(null); setForm(EMPTY_FORM); setFileInputKey((k) => k + 1); }}
                       className="text-sm text-ink-soft hover:underline"
                     >
                       Cancel

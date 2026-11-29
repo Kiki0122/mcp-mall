@@ -48,10 +48,15 @@ export default function ContactPage() {
 
             <div className="mt-6 space-y-3 text-sm text-ink-soft dark:text-night-ink/70">
               <p><span className="font-medium text-ink dark:text-night-ink">Address:</span> Malang City Point, Jl. Terusan Dieng No. 32, Mall No.8A, Pisang Candi, Kec. Sukun, Kota Malang, Jawa Timur 65115</p>
-              <p><span className="font-medium text-ink dark:text-night-ink">Phone:</span> +62 812-0000-0000</p>
+              <p>
+                <span className="font-medium text-ink dark:text-night-ink">Phone:</span>{' '}
+                <a href="tel:+6281230035761" className="text-maroon hover:underline">
+                  +62 812-3003-5761 (Cinthya)
+                </a>
+              </p>
               <p>
                 <span className="font-medium text-ink dark:text-night-ink">WhatsApp:</span>{' '}
-                <a href="https://wa.me/628120000000" target="_blank" rel="noreferrer" className="text-maroon hover:underline">
+                <a href="https://wa.me/6281230035761" target="_blank" rel="noreferrer" className="text-maroon hover:underline">
                   Chat with us
                 </a>
               </p>
@@ -61,9 +66,9 @@ export default function ContactPage() {
 
           {/* Contact form */}
           <form onSubmit={handleSubmit} className="space-y-4 rounded-xl2 border border-border p-6 dark:border-white/10">
-            <Field label="Full name" name="name" value={form.name} onChange={handleChange} required />
-            <Field label="Email" name="email" type="email" value={form.email} onChange={handleChange} required />
-            <Field label="Phone (optional)" name="phone" value={form.phone} onChange={handleChange} />
+            <Field label="Full name" name="name" autoComplete="name" value={form.name} onChange={handleChange} required />
+            <Field label="Email" name="email" type="email" autoComplete="email" value={form.email} onChange={handleChange} required />
+            <Field label="Phone (optional)" name="phone" type="tel" autoComplete="tel" value={form.phone} onChange={handleChange} />
             <div>
               <label htmlFor="contact-message" className="mb-1 block text-xs font-medium text-ink-soft dark:text-night-ink/60">
                 Message
@@ -99,7 +104,7 @@ export default function ContactPage() {
   );
 }
 
-function Field({ label, name, value, onChange, type = 'text', required }) {
+function Field({ label, name, value, onChange, type = 'text', autoComplete, required }) {
   const inputId = `contact-${name}`;
   return (
     <div>
@@ -110,6 +115,7 @@ function Field({ label, name, value, onChange, type = 'text', required }) {
         id={inputId}
         type={type}
         name={name}
+        autoComplete={autoComplete}
         value={value}
         onChange={onChange}
         required={required}

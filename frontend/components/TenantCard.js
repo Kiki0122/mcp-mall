@@ -41,7 +41,7 @@ export default function TenantCard({ tenant }) {
           </div>
         )}
 
-        {is_featured && (
+        {Boolean(is_featured) && (
           <span className="absolute right-4 top-4 rounded-full bg-gold px-3.5 py-1.5 font-mono text-xs font-semibold uppercase tracking-wide text-ink shadow-md">
             Featured
           </span>

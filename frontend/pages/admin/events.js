@@ -18,6 +18,7 @@ export default function AdminEvents() {
   const [form, setForm] = useState(EMPTY_FORM);
   const [editingId, setEditingId] = useState(null);
   const [message, setMessage] = useState('');
+  const [fileInputKey, setFileInputKey] = useState(0);
 
   const loadEvents = useCallback(async () => {
     try {
@@ -63,6 +64,7 @@ export default function AdminEvents() {
       }
       setForm(EMPTY_FORM);
       setEditingId(null);
+      setFileInputKey((k) => k + 1);
       loadEvents();
     } catch (err) {
       setMessage(err.message);
@@ -130,8 +132,16 @@ export default function AdminEvents() {
                 </div>
 
                 <div className="md:col-span-2">
-                  <label className="mb-1 block text-xs font-medium text-ink-soft">Banner image</label>
-                  <input type="file" accept="image/*" onChange={handleImageUpload} className="text-xs" />
+                  <label htmlFor="event-banner" className="mb-1 block text-xs font-medium text-ink-soft">Banner image</label>
+                  <input
+                    key={`banner-${fileInputKey}`}
+                    id="event-banner"
+                    name="banner"
+                    type="file"
+                    accept="image/*"
+                    onChange={handleImageUpload}
+                    className="text-xs"
+                  />
                   {form.banner_url && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -149,7 +159,7 @@ export default function AdminEvents() {
                   {editingId && (
                     <button
                       type="button"
-                      onClick={() => { setEditingId(null); setForm(EMPTY_FORM); }}
+                      onClick={() => { setEditingId(null); setForm(EMPTY_FORM); setFileInputKey((k) => k + 1); }}
                       className="text-sm text-ink-soft hover:underline"
                     >
                       Cancel

@@ -10,7 +10,10 @@ export default function SearchFilterBar({ search, onSearchChange, categories, ac
           <path d="m21 21-4.3-4.3" />
         </svg>
         <input
+          id="tenant-search"
+          name="search"
           type="text"
+          aria-label="Search tenants by name"
           value={search}
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder="Search tenants by name..."
@@ -21,6 +24,7 @@ export default function SearchFilterBar({ search, onSearchChange, categories, ac
 
       <div className="flex flex-wrap gap-2">
         <button
+          type="button"
           onClick={() => onCategoryChange('')}
           className={`rounded-full px-4 py-2 text-xs font-medium transition-colors duration-200
             ${activeCategory === '' ? 'bg-maroon text-white' : 'border border-border text-ink-soft hover:border-maroon hover:text-maroon dark:border-white/10 dark:text-night-ink/70'}`}
@@ -29,6 +33,7 @@ export default function SearchFilterBar({ search, onSearchChange, categories, ac
         </button>
         {categories.map((cat) => (
           <button
+            type="button"
             key={cat.slug}
             onClick={() => onCategoryChange(cat.slug)}
             className={`rounded-full px-4 py-2 text-xs font-medium transition-colors duration-200

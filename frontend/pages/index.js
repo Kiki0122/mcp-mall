@@ -45,11 +45,17 @@ export default function Home({ featuredTenants, upcomingEvents, activePromotions
             <span className="font-mono text-xs uppercase tracking-widest text-maroon">Don't miss out</span>
             <h2 className="mt-2 font-display text-3xl font-semibold text-ink dark:text-night-ink">Latest Promotions</h2>
 
-            <div className="mt-8 grid gap-5 md:grid-cols-3">
-              {activePromotions.map((p) => (
-                <PromotionCard key={p.id} promotion={p} />
-              ))}
-            </div>
+            {activePromotions.length === 0 ? (
+              <p className="mt-6 text-sm text-ink-soft dark:text-night-ink/60">
+                No active promotions right now — check back soon.
+              </p>
+            ) : (
+              <div className="mt-8 grid gap-5 md:grid-cols-3">
+                {activePromotions.map((p) => (
+                  <PromotionCard key={p.id} promotion={p} />
+                ))}
+              </div>
+            )}
           </div>
         </section>
 
@@ -65,11 +71,17 @@ export default function Home({ featuredTenants, upcomingEvents, activePromotions
             </Link>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
-            {upcomingEvents.map((e) => (
-              <EventCard key={e.id} event={e} />
-            ))}
-          </div>
+          {upcomingEvents.length === 0 ? (
+            <p className="text-sm text-ink-soft dark:text-night-ink/60">
+              No upcoming events right now — check back soon.
+            </p>
+          ) : (
+            <div className="grid gap-6 md:grid-cols-2">
+              {upcomingEvents.map((e) => (
+                <EventCard key={e.id} event={e} />
+              ))}
+            </div>
+          )}
         </section>
 
         {/* CTA band */}

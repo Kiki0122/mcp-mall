@@ -5,7 +5,7 @@ export default function Hero() {
   return (
     <section className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 md:grid-cols-2 md:py-24">
       <div>
-        <span className="inline-block rounded-full bg-maroon-soft px-3 py-1 font-mono text-xs uppercase tracking-widest text-maroon dark:bg-white/5 dark:text-maroon">
+        <span className="inline-block rounded-full bg-maroon-soft px-3 py-1 font-mono text-xs uppercase tracking-widest text-maroon dark:bg-white/10 dark:text-gold">
           Open daily · 10:00 – 22:00
         </span>
 

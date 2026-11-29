@@ -37,17 +37,27 @@ export default function AdminLogin() {
 
           <div className="mt-6 space-y-4">
             <div>
-              <label className="mb-1 block text-xs font-medium text-ink-soft">Email</label>
+              <label htmlFor="admin-email" className="mb-1 block text-xs font-medium text-ink-soft">Email</label>
               <input
-                type="email" required value={form.email}
+                id="admin-email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                required
+                value={form.email}
                 onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
                 className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm dark:border-white/10 dark:bg-night-surface dark:text-night-ink"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-ink-soft">Password</label>
+              <label htmlFor="admin-password" className="mb-1 block text-xs font-medium text-ink-soft">Password</label>
               <input
-                type="password" required value={form.password}
+                id="admin-password"
+                name="password"
+                type="password"
+                autoComplete="current-password"
+                required
+                value={form.password}
                 onChange={(e) => setForm((f) => ({ ...f, password: e.target.value }))}
                 className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm dark:border-white/10 dark:bg-night-surface dark:text-night-ink"
               />
@@ -63,10 +73,6 @@ export default function AdminLogin() {
           >
             {loading ? 'Signing in…' : 'Sign in'}
           </button>
-
-          <p className="mt-4 text-center font-mono text-[11px] text-ink-soft/70">
-            Demo: admin@mcpmall.com / Admin123!
-          </p>
         </form>
       </main>
     </>

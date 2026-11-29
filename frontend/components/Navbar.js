@@ -18,12 +18,14 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-border dark:border-white/10 bg-ivory/90 dark:bg-night-bg/90 backdrop-blur">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        <Link href="/" className="flex items-center">
+        <Link href="/" className="flex items-center rounded-lg transition-colors dark:bg-white/95 dark:px-2.5 dark:py-1">
           <Image
             src="/logo.png"
             alt="MCP Mall Logo"
             width={160}
             height={50}
+            priority
+            style={{ width: 'auto', height: '40px' }}
             className="object-contain"
           />
         </Link>

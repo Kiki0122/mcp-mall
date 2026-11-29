@@ -62,6 +62,7 @@ export function AdminNav({ onLogout }) {
         <nav className="flex items-center gap-6 text-sm">
           <Link href="/admin" className="text-ink-soft hover:text-maroon">Tenants</Link>
           <Link href="/admin/events" className="text-ink-soft hover:text-maroon">Events</Link>
+          <Link href="/admin/promotions" className="text-ink-soft hover:text-maroon">Promotions</Link>
           <Link href="/" className="text-ink-soft hover:text-maroon">View site</Link>
           <button type="button" onClick={onLogout} className="text-red-500 hover:underline">Log out</button>
         </nav>

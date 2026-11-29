@@ -88,6 +88,10 @@ export const api = {
     request(`/events/${id}`, { method: 'PUT', body: JSON.stringify(payload), headers: { Authorization: `Bearer ${token}` } }),
   deleteEvent: (id, token) =>
     request(`/events/${id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } }),
+  createPromotion: (payload, token) =>
+    request('/promotions', { method: 'POST', body: JSON.stringify(payload), headers: { Authorization: `Bearer ${token}` } }),
+  deletePromotion: (id, token) =>
+    request(`/promotions/${id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } }),
 };
 
 export default API_URL;
