@@ -1,12 +1,13 @@
 // Small fetch wrapper for the MCP Mall backend API.
 // Keeps every page/component from repeating base-URL + error-handling logic.
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+const CONFIGURED_API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+const IS_LOCAL_API = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(CONFIGURED_API_URL);
 
-// Uploaded images are stored as relative paths like "/uploads/xxx.jpg" and are
-// served by the BACKEND, not the frontend. Without this, <img src="/uploads/..."/>
-// resolves against the Next.js origin (e.g. localhost:3000) and 404s.
-const MEDIA_ORIGIN = API_URL.replace(/\/api\/?$/, '');
+// In the browser, route local backend calls through Next.js rewrites (`/api` & `/uploads`)
+// so accessing the frontend via ngrok or a smartphone works over a single origin with no CORS/mixed-content issues.
+const API_URL = typeof window !== 'undefined' && IS_LOCAL_API ? '/api' : CONFIGURED_API_URL;
+const MEDIA_ORIGIN = IS_LOCAL_API ? '' : CONFIGURED_API_URL.replace(/\/api\/?$/, '');
 
 export function getMediaUrl(path) {
   if (!path) return null;
