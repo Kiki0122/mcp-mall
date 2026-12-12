@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useRouter } from 'next/router';
 import Head from 'next/head';
 import { api } from '@/lib/api';
 import { AdminNav, useAdminAuth } from '@/components/AdminLayout';
@@ -14,7 +15,8 @@ function formatDateTime(value) {
 }
 
 export default function AdminLoginHistory() {
-  const { token, logout } = useAdminAuth();
+  const router = useRouter();
+  const { token, isSuperAdmin, logout } = useAdminAuth();
   const [lastLogin, setLastLogin] = useState(null);
   const [history, setHistory] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -35,10 +37,15 @@ export default function AdminLoginHistory() {
   }, [token]);
 
   useEffect(() => {
-    if (token) loadHistory();
-  }, [token, loadHistory]);
+    if (!token) return;
+    if (!isSuperAdmin) {
+      router.replace('/admin');
+      return;
+    }
+    loadHistory();
+  }, [token, isSuperAdmin, router, loadHistory]);
 
-  if (!token) return null;
+  if (!token || !isSuperAdmin) return null;
 
   return (
     <>

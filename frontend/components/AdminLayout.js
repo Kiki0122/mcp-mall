@@ -55,6 +55,18 @@ export function toLocalDatetimeInput(value) {
 }
 
 export function AdminNav({ onLogout }) {
+  const [isSuperAdmin, setIsSuperAdmin] = useState(false);
+
+  useEffect(() => {
+    try {
+      const storedAdmin = window.localStorage.getItem('mcp-mall-admin');
+      const parsed = storedAdmin ? JSON.parse(storedAdmin) : null;
+      setIsSuperAdmin(parsed?.role === 'super_admin');
+    } catch {
+      setIsSuperAdmin(false);
+    }
+  }, []);
+
   return (
     <header className="border-b border-border bg-surface dark:border-white/10 dark:bg-night-surface">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
@@ -63,7 +75,9 @@ export function AdminNav({ onLogout }) {
           <Link href="/admin" className="text-ink-soft hover:text-maroon">Tenants</Link>
           <Link href="/admin/events" className="text-ink-soft hover:text-maroon">Events</Link>
           <Link href="/admin/promotions" className="text-ink-soft hover:text-maroon">Promotions</Link>
-          <Link href="/admin/login-history" className="text-ink-soft hover:text-maroon">Login History</Link>
+          {isSuperAdmin && (
+            <Link href="/admin/login-history" className="text-ink-soft hover:text-maroon">Login History</Link>
+          )}
           <Link href="/" className="text-ink-soft hover:text-maroon">View site</Link>
           <button type="button" onClick={onLogout} className="text-red-500 hover:underline">Log out</button>
         </nav>
