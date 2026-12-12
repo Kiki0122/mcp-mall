@@ -1,5 +1,6 @@
 const pool = require('../config/db');
 const { slugify, buildUpdateClause } = require('../utils/helpers');
+const { serializeImageUrls } = require('../utils/imageUrls');
 
 const TENANT_UPDATE_FIELDS = [
   'name', 'slug', 'category_id', 'description', 'floor', 'unit_number',
@@ -141,7 +142,7 @@ exports.create = async (req, res) => {
         Boolean(is_featured),
         normalizeRating(rating, 4.5),
         logo_url || null,
-        cover_url || null,
+        serializeImageUrls(cover_url),
       ]
     );
 
@@ -158,6 +159,7 @@ exports.create = async (req, res) => {
 exports.update = async (req, res) => {
   try {
     const payload = { ...req.body };
+    if (payload.cover_url !== undefined) payload.cover_url = serializeImageUrls(payload.cover_url);
 
     // Keep slug in sync when name is updated; reject blank names
     if (payload.name !== undefined) {

@@ -2,7 +2,8 @@ import Head from 'next/head';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { api, getMediaUrl } from '@/lib/api';
+import ImageSlideshow from '@/components/ImageSlideshow';
+import { api, getImageUrls } from '@/lib/api';
 
 function formatDate(value) {
   if (!value) return null;
@@ -44,12 +45,12 @@ export default function PromotionDetail({ promotion, notFound }) {
         </Link>
 
         <article className="mt-5 overflow-hidden rounded-xl2 border border-border bg-surface shadow-card dark:border-white/10 dark:bg-night-surface">
-          {promotion.banner_url && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={getMediaUrl(promotion.banner_url)}
+          {getImageUrls(promotion.banner_url).length > 0 && (
+            <ImageSlideshow
+              images={promotion.banner_url}
               alt={`${promotion.title} promotion`}
-              className="max-h-[520px] w-full object-cover"
+              containerClassName="relative mx-auto w-full"
+              className="max-h-[520px] w-full bg-maroon-soft object-contain dark:bg-white/5"
             />
           )}
           <div className="p-6 md:p-10">

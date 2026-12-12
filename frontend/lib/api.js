@@ -21,6 +21,20 @@ export function getMediaUrl(path) {
   return `${MEDIA_ORIGIN}${normalizedPath}`;
 }
 
+export function getImageUrls(value) {
+  if (Array.isArray(value)) return value.filter((url) => typeof url === 'string' && url);
+  if (typeof value !== 'string' || !value) return [];
+
+  try {
+    const parsed = JSON.parse(value);
+    if (Array.isArray(parsed)) return parsed.filter((url) => typeof url === 'string' && url);
+  } catch {
+    // Older records store one URL directly instead of a JSON array.
+  }
+
+  return [value];
+}
+
 /** Builds a clean query string while omitting null, undefined, and empty values. */
 function buildQueryString(params = {}) {
   const entries = Object.entries(params).filter(

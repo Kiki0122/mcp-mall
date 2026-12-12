@@ -1,5 +1,6 @@
 const pool = require('../config/db');
 const { slugify, buildUpdateClause } = require('../utils/helpers');
+const { serializeImageUrls } = require('../utils/imageUrls');
 
 const EVENT_UPDATE_FIELDS = ['title', 'slug', 'description', 'banner_url', 'location', 'start_date', 'end_date'];
 
@@ -44,7 +45,7 @@ exports.create = async (req, res) => {
     const [result] = await pool.query(
       `INSERT INTO events (title, slug, description, banner_url, location, start_date, end_date)
        VALUES (?, ?, ?, ?, ?, ?, ?)`,
-      [title, slug, description || null, banner_url || null, location || null, start_date, end_date]
+      [title, slug, description || null, serializeImageUrls(banner_url), location || null, start_date, end_date]
     );
     res.status(201).json({ id: result.insertId, slug });
   } catch (err) {
@@ -59,6 +60,7 @@ exports.create = async (req, res) => {
 exports.update = async (req, res) => {
   try {
     const payload = { ...req.body };
+    if (payload.banner_url !== undefined) payload.banner_url = serializeImageUrls(payload.banner_url);
 
     // Regenerate slug only when title changes; reject empty titles
     if (payload.title !== undefined) {

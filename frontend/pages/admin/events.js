@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import Head from 'next/head';
-import { api, getMediaUrl } from '@/lib/api';
+import { api, getImageUrls, getMediaUrl } from '@/lib/api';
 import { AdminField, AdminNav, toLocalDatetimeInput, useAdminAuth } from '@/components/AdminLayout';
 
 const EMPTY_FORM = {
@@ -9,7 +9,7 @@ const EMPTY_FORM = {
   location: '',
   start_date: '',
   end_date: '',
-  banner_url: '',
+  banner_url: [],
 };
 
 export default function AdminEvents() {
@@ -36,13 +36,22 @@ export default function AdminEvents() {
   const handleChange = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
   const handleImageUpload = async (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
     try {
-      const data = await api.uploadImage(file, token);
-      setForm((f) => ({ ...f, banner_url: data.url }));
+      const results = await Promise.allSettled(files.map((file) => api.uploadImage(file, token)));
+      const uploadedUrls = results
+        .filter((result) => result.status === 'fulfilled')
+        .map((result) => result.value.url);
+      if (uploadedUrls.length) {
+        setForm((f) => ({ ...f, banner_url: [...f.banner_url, ...uploadedUrls] }));
+      }
+      const failedUploads = results.filter((result) => result.status === 'rejected');
+      if (failedUploads.length) setMessage(failedUploads[0].reason.message || 'Some images failed to upload.');
     } catch (err) {
       setMessage(err.message || 'Upload failed.');
+    } finally {
+      e.target.value = '';
     }
   };
 
@@ -56,10 +65,10 @@ export default function AdminEvents() {
 
     try {
       if (editingId) {
-        await api.updateEvent(editingId, form, token);
+        await api.updateEvent(editingId, { ...form, banner_url: JSON.stringify(form.banner_url) }, token);
         setMessage('Event updated.');
       } else {
-        await api.createEvent(form, token);
+        await api.createEvent({ ...form, banner_url: JSON.stringify(form.banner_url) }, token);
         setMessage('Event created.');
       }
       setForm(EMPTY_FORM);
@@ -80,7 +89,7 @@ export default function AdminEvents() {
       location: ev.location ?? '',
       start_date: toLocalDatetimeInput(ev.start_date),
       end_date: toLocalDatetimeInput(ev.end_date),
-      banner_url: ev.banner_url ?? '',
+      banner_url: getImageUrls(ev.banner_url),
     });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -132,24 +141,33 @@ export default function AdminEvents() {
                 </div>
 
                 <div className="md:col-span-2">
-                  <label htmlFor="event-banner" className="mb-1 block text-xs font-medium text-ink-soft">Banner image</label>
+                  <label htmlFor="event-banner" className="mb-1 block text-xs font-medium text-ink-soft">Banner photos</label>
                   <input
                     key={`banner-${fileInputKey}`}
                     id="event-banner"
                     name="banner"
                     type="file"
+                    multiple
                     accept="image/*"
                     onChange={handleImageUpload}
                     className="text-xs"
                   />
-                  {form.banner_url && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={getMediaUrl(form.banner_url)}
-                      alt="Banner preview"
-                      className="mt-2 h-24 w-full max-w-xs rounded-lg border border-border object-cover dark:border-white/10"
-                    />
-                  )}
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {form.banner_url.map((url, index) => (
+                      <div key={`${url}-${index}`} className="relative">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={getMediaUrl(url)} alt={`Banner ${index + 1}`} className="h-24 w-32 rounded-lg border border-border object-cover dark:border-white/10" />
+                        <button
+                          type="button"
+                          onClick={() => setForm((f) => ({ ...f, banner_url: f.banner_url.filter((_, i) => i !== index) }))}
+                          aria-label={`Remove banner photo ${index + 1}`}
+                          className="absolute -right-2 -top-2 rounded-full bg-red-600 px-1.5 text-xs text-white"
+                        >
+                          ×
+                        </button>
+                      </div>
+                    ))}
+                  </div>
                 </div>
 
                 <div className="flex items-center gap-3 md:col-span-2">

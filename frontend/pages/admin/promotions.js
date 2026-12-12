@@ -10,7 +10,7 @@ const EMPTY_FORM = {
   start_date: '',
   end_date: '',
   description: '',
-  banner_url: '',
+  banner_url: [],
 };
 
 export default function AdminPromotions() {
@@ -41,13 +41,22 @@ export default function AdminPromotions() {
   const handleChange = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
   const handleImageUpload = async (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
     try {
-      const data = await api.uploadImage(file, token);
-      setForm((f) => ({ ...f, banner_url: data.url }));
+      const results = await Promise.allSettled(files.map((file) => api.uploadImage(file, token)));
+      const uploadedUrls = results
+        .filter((result) => result.status === 'fulfilled')
+        .map((result) => result.value.url);
+      if (uploadedUrls.length) {
+        setForm((f) => ({ ...f, banner_url: [...f.banner_url, ...uploadedUrls] }));
+      }
+      const failedUploads = results.filter((result) => result.status === 'rejected');
+      if (failedUploads.length) setMessage(failedUploads[0].reason.message || 'Some images failed to upload.');
     } catch (err) {
       setMessage(err.message || 'Upload failed.');
+    } finally {
+      e.target.value = '';
     }
   };
 
@@ -61,7 +70,11 @@ export default function AdminPromotions() {
 
     try {
       await api.createPromotion(
-        { ...form, tenant_id: form.tenant_id ? Number(form.tenant_id) : null },
+        {
+          ...form,
+          tenant_id: form.tenant_id ? Number(form.tenant_id) : null,
+          banner_url: JSON.stringify(form.banner_url),
+        },
         token
       );
       setMessage('Promotion created.');
@@ -129,24 +142,33 @@ export default function AdminPromotions() {
                 </div>
 
                 <div className="md:col-span-2">
-                  <label htmlFor="promo-banner" className="mb-1 block text-xs font-medium text-ink-soft">Banner image (optional)</label>
+                  <label htmlFor="promo-banner" className="mb-1 block text-xs font-medium text-ink-soft">Banner photos (optional)</label>
                   <input
                     key={`promo-banner-${fileInputKey}`}
                     id="promo-banner"
                     name="banner"
                     type="file"
+                    multiple
                     accept="image/*"
                     onChange={handleImageUpload}
                     className="text-xs"
                   />
-                  {form.banner_url && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={getMediaUrl(form.banner_url)}
-                      alt="Banner preview"
-                      className="mt-2 h-24 w-full max-w-xs rounded-lg border border-border object-cover dark:border-white/10"
-                    />
-                  )}
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {form.banner_url.map((url, index) => (
+                      <div key={`${url}-${index}`} className="relative">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={getMediaUrl(url)} alt={`Banner ${index + 1}`} className="h-24 w-32 rounded-lg border border-border object-cover dark:border-white/10" />
+                        <button
+                          type="button"
+                          onClick={() => setForm((f) => ({ ...f, banner_url: f.banner_url.filter((_, i) => i !== index) }))}
+                          aria-label={`Remove banner photo ${index + 1}`}
+                          className="absolute -right-2 -top-2 rounded-full bg-red-600 px-1.5 text-xs text-white"
+                        >
+                          ×
+                        </button>
+                      </div>
+                    ))}
+                  </div>
                 </div>
 
                 <div className="flex items-center gap-3 md:col-span-2">

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import Head from 'next/head';
-import { api, getMediaUrl } from '@/lib/api';
+import { api, getImageUrls, getMediaUrl } from '@/lib/api';
 import { AdminField, AdminNav, AdminSelectField, useAdminAuth } from '@/components/AdminLayout';
 
 const EMPTY_FORM = {
@@ -14,7 +14,7 @@ const EMPTY_FORM = {
   is_featured: false,
   rating: 4.5,
   logo_url: '',
-  cover_url: '',
+  cover_url: [],
 };
 
 export default function AdminTenants() {
@@ -50,13 +50,28 @@ export default function AdminTenants() {
 
   // Uploads an image file to the backend and stores the returned URL on the form field
   const handleImageUpload = async (e, field) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
     try {
-      const data = await api.uploadImage(file, token);
-      setForm((f) => ({ ...f, [field]: data.url }));
+      if (field === 'logo_url') {
+        const data = await api.uploadImage(files[0], token);
+        setForm((f) => ({ ...f, [field]: data.url }));
+        return;
+      }
+
+      const results = await Promise.allSettled(files.map((file) => api.uploadImage(file, token)));
+      const uploadedUrls = results
+        .filter((result) => result.status === 'fulfilled')
+        .map((result) => result.value.url);
+      if (uploadedUrls.length) {
+        setForm((f) => ({ ...f, [field]: [...f[field], ...uploadedUrls] }));
+      }
+      const failedUploads = results.filter((result) => result.status === 'rejected');
+      if (failedUploads.length) setMessage(failedUploads[0].reason.message || 'Some images failed to upload.');
     } catch (err) {
       setMessage(err.message || 'Upload failed.');
+    } finally {
+      e.target.value = '';
     }
   };
 
@@ -69,11 +84,12 @@ export default function AdminTenants() {
     }
 
     try {
+      const payload = { ...form, cover_url: JSON.stringify(form.cover_url) };
       if (editingId) {
-        await api.updateTenant(editingId, form, token);
+        await api.updateTenant(editingId, payload, token);
         setMessage('Tenant updated.');
       } else {
-        await api.createTenant(form, token);
+        await api.createTenant(payload, token);
         setMessage('Tenant created.');
       }
       setForm(EMPTY_FORM);
@@ -99,7 +115,7 @@ export default function AdminTenants() {
       is_featured: Boolean(t.is_featured),
       rating: t.rating ?? 4.5,
       logo_url: t.logo_url ?? '',
-      cover_url: t.cover_url ?? '',
+      cover_url: getImageUrls(t.cover_url),
     });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -186,24 +202,33 @@ export default function AdminTenants() {
                   )}
                 </div>
                 <div>
-                  <label htmlFor="tenant-cover" className="mb-1 block text-xs font-medium text-ink-soft">Cover image</label>
+                  <label htmlFor="tenant-cover" className="mb-1 block text-xs font-medium text-ink-soft">Cover photos</label>
                   <input
                     key={`cover-${fileInputKey}`}
                     id="tenant-cover"
                     name="cover"
                     type="file"
+                    multiple
                     accept="image/*"
                     onChange={(e) => handleImageUpload(e, 'cover_url')}
                     className="text-xs"
                   />
-                  {form.cover_url && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={getMediaUrl(form.cover_url)}
-                      alt="Cover preview"
-                      className="mt-2 h-16 w-28 rounded-lg border border-border object-cover dark:border-white/10"
-                    />
-                  )}
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {form.cover_url.map((url, index) => (
+                      <div key={`${url}-${index}`} className="relative">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={getMediaUrl(url)} alt={`Cover ${index + 1}`} className="h-16 w-28 rounded-lg border border-border object-cover dark:border-white/10" />
+                        <button
+                          type="button"
+                          onClick={() => setForm((f) => ({ ...f, cover_url: f.cover_url.filter((_, i) => i !== index) }))}
+                          aria-label={`Remove cover photo ${index + 1}`}
+                          className="absolute -right-2 -top-2 rounded-full bg-red-600 px-1.5 text-xs text-white"
+                        >
+                          ×
+                        </button>
+                      </div>
+                    ))}
+                  </div>
                 </div>
 
                 <div className="flex items-center gap-3 md:col-span-2">

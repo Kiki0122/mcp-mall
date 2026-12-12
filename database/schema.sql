@@ -26,7 +26,7 @@ CREATE TABLE tenants (
   slug           VARCHAR(150) NOT NULL UNIQUE,
   category_id    INT NOT NULL,
   logo_url       VARCHAR(255) DEFAULT NULL,
-  cover_url      VARCHAR(255) DEFAULT NULL,
+  cover_url      TEXT,
   description    TEXT,
   floor          VARCHAR(50)  DEFAULT NULL,      -- e.g. "Ground Floor", "2F"
   unit_number    VARCHAR(50)  DEFAULT NULL,      -- e.g. "G-12"
@@ -51,7 +51,7 @@ CREATE TABLE promotions (
   title        VARCHAR(150) NOT NULL,
   description  TEXT,
   discount     VARCHAR(50) DEFAULT NULL,   -- e.g. "20% OFF", "Buy 1 Get 1"
-  banner_url   VARCHAR(255) DEFAULT NULL,
+  banner_url   TEXT,
   start_date   DATE NOT NULL,
   end_date     DATE NOT NULL,
   created_at   TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -67,7 +67,7 @@ CREATE TABLE events (
   title        VARCHAR(150) NOT NULL,
   slug         VARCHAR(150) NOT NULL UNIQUE,
   description  TEXT,
-  banner_url   VARCHAR(255) DEFAULT NULL,
+  banner_url   TEXT,
   location     VARCHAR(150) DEFAULT NULL,   -- e.g. "Center Court, Ground Floor"
   start_date   DATETIME NOT NULL,
   end_date     DATETIME NOT NULL,

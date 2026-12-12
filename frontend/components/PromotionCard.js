@@ -1,10 +1,13 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { getMediaUrl } from '@/lib/api';
+import { getImageUrls } from '@/lib/api';
+import ImageSlideshow from '@/components/ImageSlideshow';
 
 export default function PromotionCard({ promotion, featured = false }) {
   const { title, description, discount, tenant_name, tenant_slug, start_date, end_date, banner_url } = promotion;
   const [isOpen, setIsOpen] = useState(false);
+  const bannerImages = getImageUrls(banner_url);
+  const hasImages = bannerImages.length > 0;
   const formatDate = (value) => {
     if (!value) return null;
     const date = new Date(value);
@@ -34,15 +37,27 @@ export default function PromotionCard({ promotion, featured = false }) {
       className="overflow-hidden rounded-xl2 border border-border bg-surface shadow-card
                  transition-shadow duration-200 hover:shadow-cardHover dark:border-white/10 dark:bg-night-surface"
     >
-      {banner_url && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={getMediaUrl(banner_url)}
+      {hasImages && (
+        <ImageSlideshow
+          images={bannerImages}
           alt={`${title} promotion`}
-          className={`${featured ? 'h-56' : 'h-40'} w-full bg-maroon-soft object-contain dark:bg-white/5`}
+          onImageClick={() => setIsOpen(true)}
+          containerClassName={`relative w-full ${featured ? 'h-56' : 'h-40'}`}
+          className="h-full w-full bg-maroon-soft object-contain dark:bg-white/5"
         />
       )}
-      <div className="flex items-center gap-4 p-5">
+      <div
+        role="button"
+        tabIndex={0}
+        onClick={() => setIsOpen(true)}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            setIsOpen(true);
+          }
+        }}
+        className="flex cursor-pointer items-center gap-4 p-5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-maroon"
+      >
         <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gold-soft font-display text-sm font-semibold text-gold">
           {discount || 'Promo'}
         </div>
@@ -90,15 +105,15 @@ export default function PromotionCard({ promotion, featured = false }) {
           <div
             onClick={(event) => event.stopPropagation()}
             className={`relative max-h-[85vh] overflow-y-auto rounded-xl2 border border-border bg-surface shadow-2xl dark:border-white/10 dark:bg-night-surface ${
-              banner_url ? 'w-fit max-w-[90vw]' : 'w-full max-w-xl'
+              hasImages ? 'w-fit max-w-[90vw]' : 'w-full max-w-xl'
             }`}
           >
-            {banner_url && (
+            {hasImages && (
               <>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={getMediaUrl(banner_url)}
+                <ImageSlideshow
+                  images={bannerImages}
                   alt={`${title} promotion`}
+                  containerClassName="relative mx-auto w-fit max-w-full"
                   className="block h-auto max-h-[70vh] w-auto max-w-[90vw] bg-maroon-soft object-contain dark:bg-white/5"
                 />
                 <button
@@ -112,7 +127,7 @@ export default function PromotionCard({ promotion, featured = false }) {
               </>
             )}
             <div className="p-6">
-              {!banner_url && (
+              {!hasImages && (
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}

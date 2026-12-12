@@ -53,6 +53,12 @@ mysql -u root -p < database/schema.sql
 This creates the `mcp_mall` database, all tables, and seed data (categories,
 sample tenants, promotions, and events).
 
+If you already have an MCP Mall database, apply the image-gallery column update:
+
+```bash
+mysql -u root -p < database/migrations/20261212-multiple-gallery-images.sql
+```
+
 Then generate a real password hash for the admin account:
 
 ```bash

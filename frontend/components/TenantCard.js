@@ -1,12 +1,15 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { getMediaUrl } from '@/lib/api';
+import { getImageUrls, getMediaUrl } from '@/lib/api';
+import ImageSlideshow from '@/components/ImageSlideshow';
 
 export default function TenantCard({ tenant }) {
-  const { slug, name, category, logo_url, floor, rating, is_featured } = tenant;
+  const { slug, name, category, logo_url, cover_url, floor, rating, is_featured } = tenant;
 
   const [imageFailed, setImageFailed] = useState(false);
-  const imageUrl = getMediaUrl(logo_url);
+  const coverImages = getImageUrls(cover_url);
+  const imageUrls = coverImages.length ? coverImages : getImageUrls(logo_url);
+  const imageUrl = getMediaUrl(imageUrls[0]);
   const metaLabel = [category, floor].filter(Boolean).join(' · ');
 
   useEffect(() => {
@@ -14,23 +17,19 @@ export default function TenantCard({ tenant }) {
   }, [imageUrl]);
 
   return (
-    <Link
-      href={`/tenants/${slug}`}
-      className="group block overflow-hidden rounded-2xl border border-border bg-surface shadow-card
+    <article
+      className="group overflow-hidden rounded-2xl border border-border bg-surface shadow-card
                  transition-all duration-300 ease-smooth hover:-translate-y-1 hover:shadow-cardHover
                  dark:border-white/10 dark:bg-night-surface"
     >
       <div className="relative h-56 w-full overflow-hidden bg-maroon-soft dark:bg-white/5">
         {imageUrl && !imageFailed ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={imageUrl}
+          <ImageSlideshow
+            images={imageUrls}
             alt={`${name} image`}
-            width="900"
-            height="560"
-            loading="lazy"
-            decoding="async"
+            autoPlay
             onError={() => setImageFailed(true)}
+            containerClassName="relative h-full w-full"
             className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
           />
         ) : (
@@ -51,8 +50,10 @@ export default function TenantCard({ tenant }) {
       </div>
 
       <div className="p-5">
-        <h3 className="font-display text-xl font-semibold leading-tight text-ink transition-colors duration-200 group-hover:text-maroon dark:text-night-ink">
-          {name}
+        <h3 className="font-display text-xl font-semibold leading-tight text-ink dark:text-night-ink">
+          <Link href={`/tenants/${slug}`} className="transition-colors duration-200 hover:text-maroon">
+            {name}
+          </Link>
         </h3>
 
         <div className="mt-3 flex items-center justify-between gap-4">
@@ -64,10 +65,13 @@ export default function TenantCard({ tenant }) {
           </span>
         </div>
 
-        <div className="mt-5 flex items-center justify-center rounded-xl bg-maroon px-4 py-2.5 text-sm font-semibold text-white transition-all duration-200 group-hover:bg-maroon-dark">
+        <Link
+          href={`/tenants/${slug}`}
+          className="mt-5 flex items-center justify-center rounded-xl bg-maroon px-4 py-2.5 text-sm font-semibold text-white transition-all duration-200 group-hover:bg-maroon-dark"
+        >
           View Tenant
-        </div>
+        </Link>
       </div>
-    </Link>
+    </article>
   );
 }

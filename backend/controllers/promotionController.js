@@ -1,4 +1,5 @@
 const pool = require('../config/db');
+const { serializeImageUrls } = require('../utils/imageUrls');
 
 // GET /api/promotions?active=true
 exports.getAll = async (req, res) => {
@@ -55,7 +56,7 @@ exports.create = async (req, res) => {
     const [result] = await pool.query(
       `INSERT INTO promotions (tenant_id, title, description, discount, banner_url, start_date, end_date)
        VALUES (?, ?, ?, ?, ?, ?, ?)`,
-      [tenant_id || null, title, description || null, discount || null, banner_url || null, start_date, end_date]
+      [tenant_id || null, title, description || null, discount || null, serializeImageUrls(banner_url), start_date, end_date]
     );
     res.status(201).json({ id: result.insertId });
   } catch (err) {

@@ -3,7 +3,8 @@ import Head from 'next/head';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { api, getMediaUrl } from '@/lib/api';
+import ImageSlideshow from '@/components/ImageSlideshow';
+import { api, getImageUrls, getMediaUrl } from '@/lib/api';
 
 export default function TenantDetail({ tenant, notFound }) {
   const [previewOpen, setPreviewOpen] = useState(false);
@@ -48,7 +49,8 @@ export default function TenantDetail({ tenant, notFound }) {
     promotions,
   } = tenant;
 
-  const coverSrc = getMediaUrl(cover_url);
+  const coverImages = getImageUrls(cover_url);
+  const coverSrc = getMediaUrl(coverImages[0]);
   const logoSrc = getMediaUrl(logo_url);
   const locationText = [floor, unit_number ? `Unit ${unit_number}` : null].filter(Boolean).join(' · ');
 
@@ -80,22 +82,22 @@ export default function TenantDetail({ tenant, notFound }) {
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-25 blur-2xl"
                   />
-                  <button
-                    type="button"
-                    onClick={() => setPreviewOpen(true)}
-                    title="Click to enlarge"
-                    className="group relative z-10 flex max-h-[360px] items-center justify-center overflow-hidden rounded-xl border border-white/40 bg-black/5 shadow-cardHover transition-transform duration-300 hover:scale-[1.02] dark:border-white/10"
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={coverSrc}
+                  <div className="group relative z-10 w-full overflow-hidden rounded-xl border border-white/40 bg-black/5 shadow-cardHover dark:border-white/10">
+                    <ImageSlideshow
+                      images={coverImages}
                       alt={`${name} cover`}
-                      className="max-h-[360px] w-auto max-w-full object-contain"
+                      containerClassName="relative w-full"
+                      className="block h-auto max-h-[70vh] w-full object-contain"
                     />
-                    <span className="absolute bottom-2 right-2 rounded-full bg-black/60 px-2.5 py-1 font-mono text-[11px] text-white opacity-0 transition-opacity group-hover:opacity-100">
+                    <button
+                      type="button"
+                      onClick={() => setPreviewOpen(true)}
+                      title="View full size"
+                      className="absolute bottom-2 right-2 rounded-full bg-black/60 px-2.5 py-1 font-mono text-[11px] text-white opacity-100 transition-opacity md:opacity-0 md:group-hover:opacity-100"
+                    >
                       Zoom
-                    </span>
-                  </button>
+                    </button>
+                  </div>
                 </>
               ) : (
                 <div className="flex flex-col items-center justify-center text-center">
@@ -211,10 +213,10 @@ export default function TenantDetail({ tenant, notFound }) {
             >
               Close ✕
             </button>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={coverSrc}
+            <ImageSlideshow
+              images={coverImages}
               alt={`${name} full cover`}
+              containerClassName="relative mx-auto w-fit max-w-full"
               className="max-h-[85vh] w-auto max-w-full rounded-xl object-contain shadow-2xl"
             />
           </div>
