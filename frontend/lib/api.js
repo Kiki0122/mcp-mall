@@ -76,6 +76,8 @@ export const api = {
 
   // Admin (token-protected)
   login: (payload) => request('/auth/login', { method: 'POST', body: JSON.stringify(payload) }),
+  getLoginHistory: (token, limit = 50) =>
+    request(`/auth/login-history?limit=${limit}`, { headers: { Authorization: `Bearer ${token}` } }),
   uploadImage,
   createTenant: (payload, token) =>
     request('/tenants', { method: 'POST', body: JSON.stringify(payload), headers: { Authorization: `Bearer ${token}` } }),

@@ -36,7 +36,6 @@ export default function Footer() {
           <ul className="mt-3 space-y-2 text-sm text-ink-soft dark:text-night-ink/60">
             <li>+62 812-3003-5761 (Cinthya)</li>
             <li>relation@malangcitypoint.id</li>
-            <li><Link href="/admin/login" className="hover:text-maroon"><b>Tenant / Admin login</b></Link></li>
           </ul>
         </div>
       </div>

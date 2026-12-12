@@ -5,5 +5,6 @@ const requireAuth = require('../middleware/auth');
 
 router.post('/login', authController.login);
 router.get('/me', requireAuth, authController.me);
+router.get('/login-history', requireAuth, authController.loginHistory);
 
 module.exports = router;

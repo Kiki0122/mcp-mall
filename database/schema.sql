@@ -87,6 +87,22 @@ CREATE TABLE admin_users (
 );
 
 -- ---------------------------------------------------------------
+-- Admin login history (tracks who last logged in)
+-- ---------------------------------------------------------------
+CREATE TABLE admin_login_history (
+  id           INT AUTO_INCREMENT PRIMARY KEY,
+  admin_id     INT NOT NULL,
+  admin_name   VARCHAR(100) NOT NULL,
+  admin_email  VARCHAR(150) NOT NULL,
+  admin_role   VARCHAR(50) NOT NULL,
+  ip_address   VARCHAR(64) DEFAULT NULL,
+  user_agent   VARCHAR(255) DEFAULT NULL,
+  logged_in_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (admin_id) REFERENCES admin_users(id) ON DELETE CASCADE,
+  INDEX idx_login_history_logged_in_at (logged_in_at)
+);
+
+-- ---------------------------------------------------------------
 -- Contact form submissions
 -- ---------------------------------------------------------------
 CREATE TABLE contact_messages (
