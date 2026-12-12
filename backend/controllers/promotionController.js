@@ -18,6 +18,28 @@ exports.getAll = async (req, res) => {
   }
 };
 
+// GET /api/promotions/:id
+exports.getById = async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) || id < 1) {
+      return res.status(404).json({ error: 'Promotion not found.' });
+    }
+
+    const [rows] = await pool.query(
+      `SELECT p.*, t.name AS tenant_name, t.logo_url AS tenant_logo, t.slug AS tenant_slug
+       FROM promotions p
+       LEFT JOIN tenants t ON t.id = p.tenant_id
+       WHERE p.id = ?`,
+      [id]
+    );
+    if (!rows.length) return res.status(404).json({ error: 'Promotion not found.' });
+    res.json(rows[0]);
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to fetch promotion.', details: err.message });
+  }
+};
+
 // POST /api/promotions (admin)
 exports.create = async (req, res) => {
   try {

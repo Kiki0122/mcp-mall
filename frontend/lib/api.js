@@ -72,6 +72,7 @@ export const api = {
   getEvents: (params = {}) => request(`/events${buildQueryString(params)}`),
   getEvent: (slug) => request(`/events/${slug}`),
   getPromotions: (params = {}) => request(`/promotions${buildQueryString(params)}`),
+  getPromotion: (id) => request(`/promotions/${id}`),
   submitContact: (payload) => request('/contact', { method: 'POST', body: JSON.stringify(payload) }),
 
   // Admin (token-protected)

@@ -42,17 +42,24 @@ export default function Home({ featuredTenants, upcomingEvents, activePromotions
         {/* Latest promotions */}
         <section className="section-divider bg-maroon-soft/40 py-16 dark:bg-white/[0.03]">
           <div className="mx-auto max-w-7xl px-6">
-            <span className="font-mono text-xs uppercase tracking-widest text-maroon">Don't miss out</span>
-            <h2 className="mt-2 font-display text-3xl font-semibold text-ink dark:text-night-ink">Latest Promotions</h2>
+            <div className="flex items-end justify-between">
+              <div>
+                <span className="font-mono text-xs uppercase tracking-widest text-maroon">Don't miss out</span>
+                <h2 className="mt-2 font-display text-3xl font-semibold text-ink dark:text-night-ink">Latest Promotions</h2>
+              </div>
+              <Link href="/promotions" className="hidden text-sm font-medium text-maroon hover:underline sm:block">
+                View all promotions →
+              </Link>
+            </div>
 
             {activePromotions.length === 0 ? (
               <p className="mt-6 text-sm text-ink-soft dark:text-night-ink/60">
                 No active promotions right now — check back soon.
               </p>
             ) : (
-              <div className="mt-8 grid gap-5 md:grid-cols-3">
+              <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 {activePromotions.map((p) => (
-                  <PromotionCard key={p.id} promotion={p} />
+                  <PromotionCard key={p.id} promotion={p} featured />
                 ))}
               </div>
             )}
